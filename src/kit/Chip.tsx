@@ -2,7 +2,7 @@ import React from 'react';
 import {colors as C, grad, radius} from '../theme';
 import {mono, sans} from './fonts';
 
-export type ChipTone = 'neutral' | 'orange' | 'pass' | 'fail' | 'brand';
+export type ChipTone = 'neutral' | 'orange' | 'pass' | 'fail' | 'brand' | 'brandLight';
 
 const tones: Record<ChipTone, {bg: string; fg: string; bd: string}> = {
   neutral: {bg: grad.neutral, fg: C.textDim, bd: C.codeStroke},
@@ -11,6 +11,12 @@ const tones: Record<ChipTone, {bg: string; fg: string; bd: string}> = {
   fail: {bg: grad.failSoft, fg: C.exposed, bd: 'rgba(225,29,72,0.32)'},
   /** filled brand gradient, white text. For the one thing that must pop. */
   brand: {bg: grad.brand, fg: C.onBrand, bd: 'transparent'},
+  /**
+   * Light orange fill, dark text. Reads as orange rather than as brown, and
+   * measures better than `brand` does. Needs the border: the fill is close
+   * enough to white that without one the pill has no edge.
+   */
+  brandLight: {bg: grad.brandLight, fg: C.onBrandLight, bd: C.orangeDeep},
 };
 
 export const Chip: React.FC<{

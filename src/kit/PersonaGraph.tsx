@@ -19,22 +19,22 @@ type Node = {x: number; y: number; r: number; glyph: 'person' | 'bot'; ring: num
  * rather than like a clock face. Small sets get one big ring; large sets get
  * three, which is what makes 36 nodes still legible at reel scale.
  */
-const layout = (count: number, w: number, h: number): Node[] => {
+const layout = (count: number, w: number, h: number, spread = 1, nodeROverride?: number): Node[] => {
   const half = Math.min(w, h) / 2;
   const rings: {n: number; rad: number}[] =
     count <= 6
-      ? [{n: count, rad: half * 0.62}]
+      ? [{n: count, rad: half * 0.62 * spread}]
       : (() => {
           const n1 = Math.round(count * 0.28);
           const n2 = Math.round(count * 0.36);
           return [
-            {n: n1, rad: half * 0.50},
-            {n: n2, rad: half * 0.72},
-            {n: count - n1 - n2, rad: half * 0.93},
+            {n: n1, rad: half * 0.5 * spread},
+            {n: n2, rad: half * 0.72 * spread},
+            {n: count - n1 - n2, rad: half * 0.93 * spread},
           ];
         })();
 
-  const nodeR = count <= 6 ? 42 : 29;
+  const nodeR = nodeROverride ?? (count <= 6 ? 42 : 29);
   const out: Node[] = [];
   let idx = 0;
   rings.forEach((ring, k) => {
@@ -104,7 +104,29 @@ export const PersonaGraph: React.FC<{
   stagger?: number;
   width?: number;
   height?: number;
-}> = ({hub, count, hubAt = 0, spokeAt = 18, stagger = 3, width = 900, height = 720}) => {
+  /**
+   * Multiplies every ring radius. Defaults to 1, which is the geometry every
+   * earlier variant renders.
+   *
+   * Five nodes at the default radius occupy a 524x390 ellipse inside a 936x720
+   * box, which is a lot of empty card around a very small picture. The dense
+   * 36 node case does not have that problem because three rings reach 93% of
+   * the half box on their own, so this is only really for the sparse hub.
+   */
+  spread?: number;
+  /** node radius, if the count-derived default is wrong for the box */
+  nodeR?: number;
+}> = ({
+  hub,
+  count,
+  hubAt = 0,
+  spokeAt = 18,
+  stagger = 3,
+  width = 900,
+  height = 720,
+  spread = 1,
+  nodeR,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const keploy = hub === 'keploy';
@@ -112,7 +134,7 @@ export const PersonaGraph: React.FC<{
   const cx = width / 2;
   const cy = height / 2;
   const hubR = keploy ? 92 : 74;
-  const nodes = layout(count, width - 90, height - 90);
+  const nodes = layout(count, width - 90, height - 90, spread, nodeR);
 
   const hubK = settle(frame, fps, hubAt);
   const pulse = breathe(frame, fps, 1.9);

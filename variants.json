@@ -236,8 +236,36 @@
       "scenes": "src/videos/ai-regressions/scenes/personas-v10",
       "output": "out/ai-regressions/_silent-masters/personas-v10-52s.mp4",
       "script": "src/videos/ai-regressions/scripts/SCRIPT-PERSONAS-V10.md",
-      "status": "current",
+      "status": "superseded",
       "note": "All eleven scene lengths measured from audio/ElevenLabs_regressions.mp3 (51.53s). Intro has its own spoken line so there is no silent opening. Publishable file is FINAL-keploy-regressions-52s.mp4."
+    },
+    {
+      "name": "Spoken v11 (captions replace headings, taller layout, real dependency logos)",
+      "composition": "Spoken53",
+      "seconds": 53.53,
+      "frames": 1606,
+      "topic": "ai-regressions",
+      "timeline": "src/videos/ai-regressions/timelineCaptions.ts",
+      "reel": "src/videos/ai-regressions/ReelSpoken.tsx",
+      "scenes": "src/videos/ai-regressions/scenes/spoken",
+      "output": "out/ai-regressions/_silent-masters/spoken-v11-53s.mp4",
+      "script": "src/videos/ai-regressions/scripts/SCRIPT-SPOKEN-V11.md",
+      "status": "superseded",
+      "note": "Every heading replaced by the spoken line itself, word by word highlighted from whisper.cpp token timings. No bottom captions, so the content floor moved 1180 -> 1670 and every diagram grew into it. Real Postgres/Redis/Stripe marks. Scene lengths are the eleven measured sentence durations in audio/ElevenLabs_regressions-1.mp3 (53.22s). Blast is two scenes rendering one map at shared geometry. Publishable file is FINAL-keploy-regressions-54s.mp4."
+    },
+    {
+      "name": "Zara v12 (new read, one constant caption eye level, content anchored under it)",
+      "composition": "Spoken47",
+      "seconds": 47.3,
+      "frames": 1419,
+      "topic": "ai-regressions",
+      "timeline": "src/videos/ai-regressions/timelineZara.ts",
+      "reel": "src/videos/ai-regressions/ReelSpokenZara.tsx",
+      "scenes": "src/videos/ai-regressions/scenes/spoken-zara",
+      "output": "out/ai-regressions/_silent-masters/spoken-v12-zara-47s.mp4",
+      "script": "src/videos/ai-regressions/scripts/SCRIPT-ZARA-V12.md",
+      "status": "current",
+      "note": "Same script and eleven beats as v11, re-measured against audio/ElevenLabs_regressions-zara-46s.mp3 (46.99s). This read breathes differently rather than uniformly faster: intro grew 136 -> 162f while generate fell 192 -> 149f, so a speed factor would have misplaced every cut. Layout: heading/caption ink at a constant y=318 in all eleven scenes (measured off the render), band fixed at 234px, content top aligned 22px under it. Caption rows chosen by scripts-cap-lines.mjs under a four-word-per-row floor, so no caption ends on an orphan. Type up a notch throughout. Method badges and the EDGE CASES pill use grad.brandLight with dark text instead of the deep ramp. Payoff carries the written headline again with 'your users.' wiped in left to right, and the logo centred on the frame in both axes at 260px. Publishable file is FINAL-keploy-regressions-47s.mp4."
     }
   ],
   "archived": [

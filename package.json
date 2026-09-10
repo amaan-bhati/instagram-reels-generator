@@ -34,7 +34,11 @@
     "render:personas9": "remotion render PersonasV9 out/ai-regressions/_silent-masters/personas-v9-53s.mp4",
     "render:final9": "npm run render:personas9 && node scripts-attach-audio.mjs out/ai-regressions/_silent-masters/personas-v9-53s.mp4 audio/regressions-1.mp3 --delay 5.0 --out out/ai-regressions/FINAL-keploy-regressions-53s.mp4",
     "render:personas10": "remotion render PersonasV10 out/ai-regressions/_silent-masters/personas-v10-52s.mp4",
-    "render:final10": "npm run render:personas10 && node scripts-attach-audio.mjs out/ai-regressions/_silent-masters/personas-v10-52s.mp4 audio/ElevenLabs_regressions.mp3 --out out/ai-regressions/FINAL-keploy-regressions-52s.mp4"
+    "render:final10": "npm run render:personas10 && node scripts-attach-audio.mjs out/ai-regressions/_silent-masters/personas-v10-52s.mp4 audio/ElevenLabs_regressions.mp3 --out out/ai-regressions/FINAL-keploy-regressions-52s.mp4",
+    "render:spoken": "remotion render Spoken53 out/ai-regressions/_silent-masters/spoken-v11-53s.mp4",
+    "render:final11": "npm run render:spoken && node scripts-attach-audio.mjs out/ai-regressions/_silent-masters/spoken-v11-53s.mp4 audio/ElevenLabs_regressions-1.mp3 --out out/ai-regressions/FINAL-keploy-regressions-54s.mp4",
+    "render:zara": "remotion render Spoken47 out/ai-regressions/_silent-masters/spoken-v12-zara-47s.mp4",
+    "render:final12": "npm run render:zara && node scripts-attach-audio.mjs out/ai-regressions/_silent-masters/spoken-v12-zara-47s.mp4 audio/ElevenLabs_regressions-zara-46s.mp3 --out out/ai-regressions/FINAL-keploy-regressions-47s.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.417",

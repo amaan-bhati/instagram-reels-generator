@@ -18,6 +18,10 @@ import {ReelPersonasV8} from './videos/ai-regressions/ReelPersonasV8';
 import {IntroHook} from './videos/ai-regressions/scenes/intro/IntroHook';
 import {IntroBreak} from './videos/ai-regressions/scenes/intro/IntroBreak';
 import {ReelPersonasV9} from './videos/ai-regressions/ReelPersonasV9';
+import {ReelSpoken} from './videos/ai-regressions/ReelSpoken';
+import {ReelSpokenZara} from './videos/ai-regressions/ReelSpokenZara';
+import {TOTAL_CAP as TOTAL_ZARA} from './videos/ai-regressions/timelineZara';
+import {TOTAL_CAP} from './videos/ai-regressions/timelineCaptions';
 import {ReelPersonasV10} from './videos/ai-regressions/ReelPersonasV10';
 import {canvas} from './theme';
 import {TOTAL} from './videos/ai-regressions/timeline';
@@ -319,6 +323,37 @@ export const RemotionRoot: React.FC = () => (
     {/* Intro hook on its own, so the type and stroke can be judged before the
         recording with this line exists. Timing here is a syllable weighted
         guess and will be replaced by real onsets. */}
+    {/*
+      v12, the Zara read. Same script and same eleven beats as v11, re-measured
+      against audio/ElevenLabs_regressions-zara-46s.mp3, plus the caption-led
+      layout: one constant caption eye level, content anchored under it.
+    */}
+    <Composition
+      id="Spoken47"
+      component={ReelSpokenZara}
+      durationInFrames={TOTAL_ZARA}
+      fps={canvas.fps}
+      width={canvas.width}
+      height={canvas.height}
+      defaultProps={{safeZone: false}}
+    />
+
+    {/*
+      v11. Captions instead of headings, and the taller layout that the
+      captions moving to the top made possible. 1606 frames, which is the sum
+      of the eleven measured sentence durations in
+      audio/ElevenLabs_regressions-1.mp3.
+    */}
+    <Composition
+      id="Spoken53"
+      component={ReelSpoken}
+      durationInFrames={TOTAL_CAP}
+      fps={canvas.fps}
+      width={canvas.width}
+      height={canvas.height}
+      defaultProps={{safeZone: false}}
+    />
+
     <Composition
       id="PersonasV10"
       component={ReelPersonasV10}

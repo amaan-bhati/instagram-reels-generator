@@ -39,7 +39,9 @@ export const TestCaseCard: React.FC<{
   width?: number;
   /** grey badge instead of the brand ramp, for the column being de-emphasised */
   muted?: boolean;
-}> = ({method, at, bars = [150, 96], width = 430, muted}) => {
+  /** taller card and larger type, for the caption-led layout's content band */
+  big?: boolean;
+}> = ({method, at, bars = [150, 96], width = 430, muted, big = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
@@ -51,33 +53,41 @@ export const TestCaseCard: React.FC<{
         border: `1.5px solid ${C.codeStroke}`,
         borderRadius: radius.md,
         boxShadow: `${shadow.soft}, ${highlight}`,
-        padding: '18px 20px',
+        padding: big ? '28px 26px' : '18px 20px',
         display: 'flex',
         alignItems: 'center',
-        gap: 16,
+        gap: big ? 22 : 16,
       }}
     >
-      {/* one accent only: every method badge uses the brand ramp */}
+      {/*
+        One accent only, and it is the LIGHT ramp with dark text.
+        The deep ramp read as brown on a small badge. This measures 8.18:1 and
+        5.56:1 across its two stops, better than white on the deep ramp, and it
+        looks like orange.
+      */}
       <span
         style={{
           fontFamily: mono,
-          fontSize: 20,
-          fontWeight: 500,
+          fontSize: big ? 28 : 20,
+          fontWeight: 600,
           letterSpacing: 0.6,
-          color: muted ? C.textDim : C.onBrand,
-          background: muted ? grad.neutral : grad.brand,
+          color: muted ? C.textDim : C.onBrandLight,
+          background: muted ? grad.neutral : grad.brandLight,
+          border: `1.5px solid ${muted ? C.codeStroke : 'rgba(232,89,14,0.55)'}`,
           borderRadius: radius.sm,
-          padding: '8px 13px',
+          padding: big ? '11px 17px' : '8px 13px',
           flexShrink: 0,
-          minWidth: 78,
+          minWidth: big ? 102 : 78,
           textAlign: 'center',
         }}
       >
         {method}
       </span>
-      <span style={{display: 'flex', flexDirection: 'column', gap: 10, flex: 1, minWidth: 0}}>
+      <span
+        style={{display: 'flex', flexDirection: 'column', gap: big ? 14 : 10, flex: 1, minWidth: 0}}
+      >
         {bars.map((w, i) => (
-          <Bar key={i} w={w} frame={frame} offset={i * 70 + at * 4} />
+          <Bar key={i} w={w} frame={frame} offset={i * 70 + at * 4} h={big ? 16 : 13} />
         ))}
       </span>
     </div>

@@ -53,8 +53,18 @@ for (const g of ['brand', 'pass', 'fail']) {
   }
 }
 // gradient TEXT sitting on the page background, same reasoning
-for (const [i, stop] of stops('brandText').entries()) {
-  checks.push({what: `grad.brandText stop ${i} (${stop}) on bg`, r: ratio(stop, BG), min: 4.5});
+for (const g of ['brandText', 'brandTextV']) {
+  for (const [i, stop] of stops(g).entries()) {
+    checks.push({what: `grad.${g} stop ${i} (${stop}) on bg`, r: ratio(stop, BG), min: 4.5});
+  }
+}
+// The light fill carries DARK text, so the pair to check is inverted.
+for (const [i, stop] of stops('brandLight').entries()) {
+  checks.push({
+    what: `colors.onBrandLight text on grad.brandLight stop ${i} (${stop})`,
+    r: ratio(grab('onBrandLight'), stop),
+    min: 4.5,
+  });
 }
 // Per dependency connector colours. These are graphical elements carrying
 // meaning (which card a call goes to), so WCAG 1.4.11's 3:1 applies.
@@ -63,6 +73,31 @@ for (const dep of ['postgres', 'redis', 'mail']) {
   if (!m) throw new Error(`dep ${dep} not found`);
   checks.push({what: `deps.${dep}.line (${m[1]}) on bg`, r: ratio(m[1], BG), min: 3.0});
   checks.push({what: `deps.${dep}.text (${m[2]}) on bg`, r: ratio(m[2], BG), min: 4.5});
+}
+// The real service brand colours used by the v11 cut. Same reasoning: the mark
+// is a graphical element (3:1) and the service name beside it is text (4.5:1).
+// Scoped to the depBrand block on purpose: `deps` declares the same three
+// keys, and an unscoped match silently read the OLD palette and passed.
+const depBrandBlock = theme.slice(theme.indexOf('export const depBrand'));
+for (const dep of ['postgres', 'redis', 'stripe']) {
+  const m = depBrandBlock.match(new RegExp(`  ${dep}: \\{line: '([^']+)'.*?text: '([^']+)'`));
+  if (!m) throw new Error(`depBrand ${dep} not found`);
+  checks.push({what: `depBrand.${dep}.line (${m[1]}) on bg`, r: ratio(m[1], BG), min: 3.0});
+  checks.push({what: `depBrand.${dep}.text (${m[2]}) on bg`, r: ratio(m[2], BG), min: 4.5});
+}
+// The caption highlight. Spoken words sit on a light orange wash, and the
+// pairing that matters is the body text on top of that wash over white.
+{
+  const over = (a, b, alpha) => {
+    const p = (h) => [0, 2, 4].map((i) => parseInt(h.replace('#', '').slice(i, i + 2), 16));
+    const [ar, ag, ab] = p(a);
+    const [br, bg2, bb] = p(b);
+    const mix = [ar * alpha + br * (1 - alpha), ag * alpha + bg2 * (1 - alpha), ab * alpha + bb * (1 - alpha)];
+    return '#' + mix.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  };
+  const wash = over('#F26A21', BG, 0.18);
+  checks.push({what: `colors.text on the caption highlight (${wash})`, r: ratio(grab('text'), wash), min: 4.5});
+  checks.push({what: `colors.textDim on bg (unspoken caption words)`, r: ratio(grab('textDim'), BG), min: 4.5});
 }
 // solid text tokens on the page background
 for (const [t, min] of [['text', 4.5], ['textDim', 4.5], ['orangeDeep', 3.0], ['exposed', 3.0], ['masked', 3.0]]) {

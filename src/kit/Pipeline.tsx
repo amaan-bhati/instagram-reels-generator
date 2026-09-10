@@ -14,7 +14,9 @@ export const PipelineStep: React.FC<{
   startAt: number;
   fillFrames?: number;
   width?: number;
-}> = ({label, detail, startAt, fillFrames = 18, width = 800}) => {
+  /** taller card and larger type, for the caption-led layout's content band */
+  big?: boolean;
+}> = ({label, detail, startAt, fillFrames = 18, width = 800, big = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const p = interpolate(frame, [startAt, startAt + fillFrames], [0, 1], {
@@ -35,31 +37,46 @@ export const PipelineStep: React.FC<{
         overflow: 'hidden',
       }}
     >
-      <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '20px 26px 18px'}}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: big ? 26 : 18,
+          padding: big ? '38px 34px 34px' : '20px 26px 18px',
+        }}
+      >
         {/* status glyph: ring while running, tick when done */}
         <span
           style={{
-            width: 34,
-            height: 34,
+            width: big ? 46 : 34,
+            height: big ? 46 : 34,
             borderRadius: 99,
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             background: done ? grad.pass : 'transparent',
-            border: done ? 'none' : `3px solid rgba(247,107,28,0.35)`,
+            border: done ? 'none' : `${big ? 4 : 3}px solid rgba(247,107,28,0.35)`,
             transform: `scale(${done ? 0.85 + tick * 0.15 : 1})`,
             flexShrink: 0,
           }}
         >
           {done ? (
-            <span style={{color: C.onBrand, fontFamily: sans, fontSize: 21, fontWeight: 700}}>✓</span>
+            <span
+              style={{color: C.onBrand, fontFamily: sans, fontSize: big ? 28 : 21, fontWeight: 700}}
+            >
+              ✓
+            </span>
           ) : null}
         </span>
-        <span style={{fontFamily: sans, fontSize: 33, fontWeight: 600, color: C.text}}>{label}</span>
+        <span
+          style={{fontFamily: sans, fontSize: big ? 47 : 33, fontWeight: 600, color: C.text}}
+        >
+          {label}
+        </span>
         <span style={{marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12}}>{detail}</span>
       </div>
       {/* the fill */}
-      <div style={{height: 7, background: C.bgDeep}}>
+      <div style={{height: big ? 10 : 7, background: C.bgDeep}}>
         <div style={{height: '100%', width: `${p * 100}%`, background: done ? grad.pass : grad.brand}} />
       </div>
     </div>
