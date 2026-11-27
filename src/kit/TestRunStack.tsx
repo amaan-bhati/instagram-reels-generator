@@ -35,7 +35,9 @@ export const TestRunStack: React.FC<{
   depth?: number;
   width?: number;
   rowHeight?: number;
-}> = ({items, depth = 4, width = 900, rowHeight = 42}) => {
+  /** defaults to the original 8, so earlier variants keep their spacing */
+  rowGap?: number;
+}> = ({items, depth = 4, width = 900, rowHeight = 42, rowGap = 8}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const pulse = breathe(frame, fps, 0.9);
@@ -44,7 +46,7 @@ export const TestRunStack: React.FC<{
 
   return (
     <div style={{position: 'relative', width}}>
-      <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
+      <div style={{display: 'flex', flexDirection: 'column', gap: rowGap}}>
         {items.map((it, i) => {
           const k = settle(frame, fps, it.at);
           if (k <= 0) return null;
@@ -205,7 +207,7 @@ export const FailureBanner: React.FC<{
         two things instead of reading one, which is exactly wrong when the
         count is a placeholder rather than a measurement.
       */}
-      <span style={{fontFamily: sans, fontSize: 30, fontWeight: 600, color: C.text}}>{label}</span>
+      <span style={{fontFamily: sans, fontSize: 34, fontWeight: 600, color: C.text}}>{label}</span>
     </div>
   );
 };

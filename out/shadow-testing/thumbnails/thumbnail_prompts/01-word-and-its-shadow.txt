@@ -1,0 +1,20 @@
+KEPLOY THUMBNAIL: Word as the frame (type as image)
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: the word "SHADOW" set huge in off-white #F2F2F2, filling the full width edge to edge, its cap height about 62% of the frame, top of the letters at y=150, cropped by the left and right frame edges by about 20px each. Directly below and offset 18px right and 18px down, the same word "SHADOW" repeated as a hollow outline only, drawn with a 3px dashed orange stroke and no fill: the word's lifeless twin. Zero tilt.
+Above the word, flush left at x=60, y=70, a monospace label in muted grey #9A9AA2, 22px, wide tracking:
+THE FASTEST WAY TO VERIFY LLM-GENERATED CODE
+Below the twin, flush left at x=60, y=600, the headline in off-white, 64px, one line:
+TEST YOUR LLM CODE
+On-image text, exactly: "SHADOW" (twice, once solid, once dashed outline), "THE FASTEST WAY TO VERIFY LLM-GENERATED CODE", "TEST YOUR LLM CODE". Nothing else.
+LOGO: top-right corner, 150px wide, 50px from the top and right edges.
+STORY (one glance): A word and its exact grey-orange twin: testing against a shadow copy.
+ORANGE ONLY ON: the dashed outline of the second SHADOW only.
+
+READABILITY: must read at 160px: "SHADOW" and "TEST YOUR LLM CODE". Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no drop shadow under the words, no blur on the twin, no reflection, no 3D extrusion.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.

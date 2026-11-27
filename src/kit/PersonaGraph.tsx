@@ -19,22 +19,22 @@ type Node = {x: number; y: number; r: number; glyph: 'person' | 'bot'; ring: num
  * rather than like a clock face. Small sets get one big ring; large sets get
  * three, which is what makes 36 nodes still legible at reel scale.
  */
-const layout = (count: number, w: number, h: number): Node[] => {
+const layout = (count: number, w: number, h: number, spread = 1, nodeROverride?: number): Node[] => {
   const half = Math.min(w, h) / 2;
   const rings: {n: number; rad: number}[] =
     count <= 6
-      ? [{n: count, rad: half * 0.62}]
+      ? [{n: count, rad: half * 0.62 * spread}]
       : (() => {
           const n1 = Math.round(count * 0.28);
           const n2 = Math.round(count * 0.36);
           return [
-            {n: n1, rad: half * 0.50},
-            {n: n2, rad: half * 0.72},
-            {n: count - n1 - n2, rad: half * 0.93},
+            {n: n1, rad: half * 0.5 * spread},
+            {n: n2, rad: half * 0.72 * spread},
+            {n: count - n1 - n2, rad: half * 0.93 * spread},
           ];
         })();
 
-  const nodeR = count <= 6 ? 42 : 29;
+  const nodeR = nodeROverride ?? (count <= 6 ? 42 : 29);
   const out: Node[] = [];
   let idx = 0;
   rings.forEach((ring, k) => {
@@ -104,7 +104,42 @@ export const PersonaGraph: React.FC<{
   stagger?: number;
   width?: number;
   height?: number;
-}> = ({hub, count, hubAt = 0, spokeAt = 18, stagger = 3, width = 900, height = 720}) => {
+  /**
+   * Multiplies every ring radius. Defaults to 1, which is the geometry every
+   * earlier variant renders.
+   *
+   * Five nodes at the default radius occupy a 524x390 ellipse inside a 936x720
+   * box, which is a lot of empty card around a very small picture. The dense
+   * 36 node case does not have that problem because three rings reach 93% of
+   * the half box on their own, so this is only really for the sparse hub.
+   */
+  spread?: number;
+  /** node radius, if the count-derived default is wrong for the box */
+  nodeR?: number;
+  /**
+   * Faint, UNCONNECTED nodes scattered around the connected ones.
+   *
+   * The cases the hub never considered. They carry no spoke and no travelling
+   * dot, which is the whole distinction being drawn: reachable versus missed.
+   * Laid out on the same rings as a graph of `count + ghosts` so they interleave
+   * with the real nodes rather than forming an obvious outer band.
+   */
+  ghosts?: number;
+  /** frame the ghosts fade up */
+  ghostAt?: number;
+}> = ({
+  hub,
+  count,
+  hubAt = 0,
+  spokeAt = 18,
+  stagger = 3,
+  width = 900,
+  height = 720,
+  spread = 1,
+  nodeR,
+  ghosts = 0,
+  ghostAt = 0,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const keploy = hub === 'keploy';
@@ -112,7 +147,16 @@ export const PersonaGraph: React.FC<{
   const cx = width / 2;
   const cy = height / 2;
   const hubR = keploy ? 92 : 74;
-  const nodes = layout(count, width - 90, height - 90);
+  const nodes = layout(count, width - 90, height - 90, spread, nodeR);
+  /*
+   * The ghosts are the tail of a LARGER layout, so they sit on the same rings
+   * as the connected nodes and read as part of one population. Sliced off the
+   * end and salted past the real ones so the two sets do not overlap.
+   */
+  const ghostNodes =
+    ghosts > 0
+      ? layout(count + ghosts, width - 90, height - 90, spread, nodeR).slice(count)
+      : [];
 
   const hubK = settle(frame, fps, hubAt);
   const pulse = breathe(frame, fps, 1.9);
@@ -195,6 +239,39 @@ export const PersonaGraph: React.FC<{
               <Bot size={g} color={C.textFaint} />
             ) : (
               <Person size={g} color={C.textFaint} />
+            )}
+          </div>
+        );
+      })}
+
+      {/* the ones it never reached: no spoke, no dot, just there */}
+      {ghostNodes.map((n, i) => {
+        const k = settle(frame, fps, ghostAt + i * 1.2);
+        if (k <= 0) return null;
+        const g = n.r * 0.98;
+        return (
+          <div
+            key={`gh${i}`}
+            style={{
+              position: 'absolute',
+              left: cx + n.x - n.r,
+              top: cy + n.y - n.r,
+              width: n.r * 2,
+              height: n.r * 2,
+              borderRadius: 999,
+              background: C.bg,
+              border: `2px dashed ${C.dot}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: k * 0.5,
+              transform: `scale(${0.6 + k * 0.4})`,
+            }}
+          >
+            {n.glyph === 'bot' ? (
+              <Bot size={g} color={C.dot} />
+            ) : (
+              <Person size={g} color={C.dot} />
             )}
           </div>
         );

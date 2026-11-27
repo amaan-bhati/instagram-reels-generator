@@ -24,3 +24,23 @@ export const Camera: React.FC<{
     </AbsoluteFill>
   );
 };
+
+/**
+ * The same push-in, applied in flow instead of over the whole frame.
+ *
+ * `Camera` is an AbsoluteFill, so anything it wraps includes the caption, and
+ * scaling the caption is the one thing this layout cannot do: the caption sits
+ * where the heading used to and has to be nailed down. `Lens` scales only the
+ * content it is given, which keeps DESIGN 0.5's "never render a static frame"
+ * while leaving the top band untouched.
+ */
+export const Lens: React.FC<{
+  duration: number;
+  zoom?: number;
+  origin?: string;
+  children: React.ReactNode;
+}> = ({duration, zoom = 0.022, origin = '50% 38%', children}) => {
+  const frame = useCurrentFrame();
+  const scale = pushIn(frame, duration, zoom);
+  return <div style={{transform: `scale(${scale})`, transformOrigin: origin}}>{children}</div>;
+};

@@ -1,0 +1,21 @@
+KEPLOY THUMBNAIL: Swiss asymmetric grid
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: about 70% empty near-black field. A top-down plan of a pull request's checks: five horizontal rows, 520px wide and 56px tall, stacked with 14px gaps, at x=680, y=140 to y=480, each row a 2px muted-grey outline with a small square on its left; the four upper squares are off-white ticks, the fourth row is filled solid orange with an off-white tick: the shadow tests check. A thin muted-grey rule runs vertically at x=640 from top to bottom as a grid line.
+Bottom-left, flush left at x=60, the headline in off-white, 70px, two lines, baseline at y=620:
+SHADOW TEST
+EVERY LLM PR
+Above it at x=60, y=470, a monospace label in muted grey, 20px:
+THE FASTEST WAY TO VERIFY LLM-GENERATED CODE
+On-image text, exactly: "SHADOW TEST", "EVERY LLM PR", "THE FASTEST WAY TO VERIFY LLM-GENERATED CODE".
+LOGO: top-left corner, 140px wide, 50px from the top and left edges.
+STORY (one glance): A pull request's checks, and the one that matters is the shadow test.
+ORANGE ONLY ON: the filled fourth row.
+
+READABILITY: must read at 160px: "SHADOW TEST EVERY LLM PR". Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no GitHub UI, no avatars, no buttons, no green.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.

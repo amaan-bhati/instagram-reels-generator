@@ -1,0 +1,832 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "name": "intro",
+      "frames": 136,
+      "startFrame": 0,
+      "words": [
+        {
+          "word": "Your",
+          "at": 3,
+          "end": 8
+        },
+        {
+          "word": "app",
+          "at": 8,
+          "end": 13
+        },
+        {
+          "word": "is",
+          "at": 13,
+          "end": 18
+        },
+        {
+          "word": "going",
+          "at": 18,
+          "end": 23
+        },
+        {
+          "word": "to",
+          "at": 23,
+          "end": 28
+        },
+        {
+          "word": "break",
+          "at": 28,
+          "end": 33
+        },
+        {
+          "word": "in",
+          "at": 33,
+          "end": 38
+        },
+        {
+          "word": "production",
+          "at": 38,
+          "end": 52
+        },
+        {
+          "word": "if",
+          "at": 52,
+          "end": 57
+        },
+        {
+          "word": "you're",
+          "at": 57,
+          "end": 68
+        },
+        {
+          "word": "still",
+          "at": 68,
+          "end": 74
+        },
+        {
+          "word": "writing",
+          "at": 74,
+          "end": 83
+        },
+        {
+          "word": "the",
+          "at": 83,
+          "end": 90
+        },
+        {
+          "word": "tests",
+          "at": 90,
+          "end": 100
+        },
+        {
+          "word": "with",
+          "at": 100,
+          "end": 114
+        },
+        {
+          "word": "AI.",
+          "at": 114,
+          "end": 136
+        }
+      ]
+    },
+    {
+      "name": "hook",
+      "frames": 166,
+      "startFrame": 136,
+      "words": [
+        {
+          "word": "Your",
+          "at": 1,
+          "end": 10
+        },
+        {
+          "word": "AI",
+          "at": 10,
+          "end": 16
+        },
+        {
+          "word": "wrote",
+          "at": 16,
+          "end": 25
+        },
+        {
+          "word": "the",
+          "at": 25,
+          "end": 31
+        },
+        {
+          "word": "feature,",
+          "at": 31,
+          "end": 52
+        },
+        {
+          "word": "wrote",
+          "at": 52,
+          "end": 62
+        },
+        {
+          "word": "the",
+          "at": 62,
+          "end": 69
+        },
+        {
+          "word": "tests",
+          "at": 69,
+          "end": 79
+        },
+        {
+          "word": "based",
+          "at": 79,
+          "end": 88
+        },
+        {
+          "word": "on",
+          "at": 88,
+          "end": 93
+        },
+        {
+          "word": "the",
+          "at": 93,
+          "end": 100
+        },
+        {
+          "word": "code",
+          "at": 100,
+          "end": 107
+        },
+        {
+          "word": "it",
+          "at": 107,
+          "end": 112
+        },
+        {
+          "word": "wrote,",
+          "at": 112,
+          "end": 125
+        },
+        {
+          "word": "and",
+          "at": 125,
+          "end": 130
+        },
+        {
+          "word": "you",
+          "at": 130,
+          "end": 140
+        },
+        {
+          "word": "shipped",
+          "at": 140,
+          "end": 145
+        },
+        {
+          "word": "it.",
+          "at": 145,
+          "end": 166
+        }
+      ]
+    },
+    {
+      "name": "blastEdit",
+      "frames": 89,
+      "startFrame": 302,
+      "words": [
+        {
+          "word": "One",
+          "at": 0,
+          "end": 8
+        },
+        {
+          "word": "feature",
+          "at": 8,
+          "end": 26
+        },
+        {
+          "word": "added",
+          "at": 26,
+          "end": 39
+        },
+        {
+          "word": "or",
+          "at": 39,
+          "end": 44
+        },
+        {
+          "word": "updated",
+          "at": 44,
+          "end": 62
+        },
+        {
+          "word": "by",
+          "at": 62,
+          "end": 68
+        },
+        {
+          "word": "the",
+          "at": 68,
+          "end": 75
+        },
+        {
+          "word": "AI.",
+          "at": 75,
+          "end": 89
+        }
+      ]
+    },
+    {
+      "name": "blastBreak",
+      "frames": 115,
+      "startFrame": 391,
+      "words": [
+        {
+          "word": "Three",
+          "at": 0,
+          "end": 10
+        },
+        {
+          "word": "others",
+          "at": 10,
+          "end": 22
+        },
+        {
+          "word": "broke",
+          "at": 22,
+          "end": 31
+        },
+        {
+          "word": "due",
+          "at": 31,
+          "end": 36
+        },
+        {
+          "word": "to",
+          "at": 36,
+          "end": 41
+        },
+        {
+          "word": "the",
+          "at": 41,
+          "end": 46
+        },
+        {
+          "word": "blast",
+          "at": 46,
+          "end": 56
+        },
+        {
+          "word": "radius",
+          "at": 56,
+          "end": 68
+        },
+        {
+          "word": "and",
+          "at": 68,
+          "end": 73
+        },
+        {
+          "word": "regressions",
+          "at": 73,
+          "end": 99
+        },
+        {
+          "word": "shipped.",
+          "at": 99,
+          "end": 115
+        }
+      ]
+    },
+    {
+      "name": "aiUsers",
+      "frames": 197,
+      "startFrame": 506,
+      "words": [
+        {
+          "word": "While",
+          "at": 0,
+          "end": 9
+        },
+        {
+          "word": "writing",
+          "at": 9,
+          "end": 22
+        },
+        {
+          "word": "the",
+          "at": 22,
+          "end": 28
+        },
+        {
+          "word": "tests,",
+          "at": 28,
+          "end": 41
+        },
+        {
+          "word": "AI",
+          "at": 41,
+          "end": 46
+        },
+        {
+          "word": "could",
+          "at": 46,
+          "end": 58
+        },
+        {
+          "word": "only",
+          "at": 58,
+          "end": 68
+        },
+        {
+          "word": "imagine",
+          "at": 68,
+          "end": 84
+        },
+        {
+          "word": "few",
+          "at": 84,
+          "end": 94
+        },
+        {
+          "word": "test",
+          "at": 94,
+          "end": 107
+        },
+        {
+          "word": "cases",
+          "at": 107,
+          "end": 125
+        },
+        {
+          "word": "and",
+          "at": 125,
+          "end": 140
+        },
+        {
+          "word": "handful",
+          "at": 140,
+          "end": 145
+        },
+        {
+          "word": "of",
+          "at": 145,
+          "end": 151
+        },
+        {
+          "word": "people",
+          "at": 151,
+          "end": 169
+        },
+        {
+          "word": "using",
+          "at": 169,
+          "end": 188
+        },
+        {
+          "word": "it.",
+          "at": 188,
+          "end": 197
+        }
+      ]
+    },
+    {
+      "name": "keployUsers",
+      "frames": 197,
+      "startFrame": 703,
+      "words": [
+        {
+          "word": "Something",
+          "at": 0,
+          "end": 19
+        },
+        {
+          "word": "has",
+          "at": 19,
+          "end": 25
+        },
+        {
+          "word": "to",
+          "at": 25,
+          "end": 30
+        },
+        {
+          "word": "think",
+          "at": 30,
+          "end": 39
+        },
+        {
+          "word": "of",
+          "at": 39,
+          "end": 44
+        },
+        {
+          "word": "the",
+          "at": 44,
+          "end": 51
+        },
+        {
+          "word": "missed",
+          "at": 51,
+          "end": 63
+        },
+        {
+          "word": "cases",
+          "at": 63,
+          "end": 73
+        },
+        {
+          "word": "to",
+          "at": 73,
+          "end": 78
+        },
+        {
+          "word": "fix",
+          "at": 78,
+          "end": 84
+        },
+        {
+          "word": "that,",
+          "at": 84,
+          "end": 93
+        },
+        {
+          "word": "so",
+          "at": 93,
+          "end": 98
+        },
+        {
+          "word": "Keploy",
+          "at": 98,
+          "end": 111
+        },
+        {
+          "word": "studies,",
+          "at": 111,
+          "end": 130
+        },
+        {
+          "word": "learns,",
+          "at": 130,
+          "end": 146
+        },
+        {
+          "word": "and",
+          "at": 146,
+          "end": 154
+        },
+        {
+          "word": "understands",
+          "at": 154,
+          "end": 176
+        },
+        {
+          "word": "your",
+          "at": 176,
+          "end": 184
+        },
+        {
+          "word": "app.",
+          "at": 184,
+          "end": 197
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "frames": 184,
+      "startFrame": 900,
+      "words": [
+        {
+          "word": "Keploy",
+          "at": 0,
+          "end": 15
+        },
+        {
+          "word": "then",
+          "at": 15,
+          "end": 20
+        },
+        {
+          "word": "safely",
+          "at": 20,
+          "end": 33
+        },
+        {
+          "word": "observes",
+          "at": 33,
+          "end": 49
+        },
+        {
+          "word": "your",
+          "at": 49,
+          "end": 57
+        },
+        {
+          "word": "app",
+          "at": 57,
+          "end": 66
+        },
+        {
+          "word": "and",
+          "at": 66,
+          "end": 71
+        },
+        {
+          "word": "everything",
+          "at": 71,
+          "end": 90
+        },
+        {
+          "word": "your",
+          "at": 90,
+          "end": 98
+        },
+        {
+          "word": "app",
+          "at": 98,
+          "end": 103
+        },
+        {
+          "word": "calls",
+          "at": 103,
+          "end": 111
+        },
+        {
+          "word": "to",
+          "at": 111,
+          "end": 116
+        },
+        {
+          "word": "turn",
+          "at": 116,
+          "end": 123
+        },
+        {
+          "word": "them",
+          "at": 123,
+          "end": 138
+        },
+        {
+          "word": "into",
+          "at": 138,
+          "end": 143
+        },
+        {
+          "word": "test",
+          "at": 143,
+          "end": 157
+        },
+        {
+          "word": "cases.",
+          "at": 157,
+          "end": 184
+        }
+      ]
+    },
+    {
+      "name": "generate",
+      "frames": 192,
+      "startFrame": 1084,
+      "words": [
+        {
+          "word": "Then",
+          "at": 1,
+          "end": 10
+        },
+        {
+          "word": "Keploy",
+          "at": 10,
+          "end": 24
+        },
+        {
+          "word": "segregates",
+          "at": 24,
+          "end": 46
+        },
+        {
+          "word": "it",
+          "at": 46,
+          "end": 51
+        },
+        {
+          "word": "all",
+          "at": 51,
+          "end": 58
+        },
+        {
+          "word": "into",
+          "at": 58,
+          "end": 69
+        },
+        {
+          "word": "unique",
+          "at": 69,
+          "end": 82
+        },
+        {
+          "word": "test",
+          "at": 82,
+          "end": 91
+        },
+        {
+          "word": "suites,",
+          "at": 91,
+          "end": 106
+        },
+        {
+          "word": "covering",
+          "at": 106,
+          "end": 126
+        },
+        {
+          "word": "tests",
+          "at": 126,
+          "end": 136
+        },
+        {
+          "word": "and",
+          "at": 136,
+          "end": 143
+        },
+        {
+          "word": "the",
+          "at": 143,
+          "end": 150
+        },
+        {
+          "word": "edge",
+          "at": 150,
+          "end": 160
+        },
+        {
+          "word": "cases",
+          "at": 160,
+          "end": 170
+        },
+        {
+          "word": "as",
+          "at": 170,
+          "end": 175
+        },
+        {
+          "word": "well.",
+          "at": 175,
+          "end": 192
+        }
+      ]
+    },
+    {
+      "name": "replay",
+      "frames": 99,
+      "startFrame": 1276,
+      "words": [
+        {
+          "word": "Then",
+          "at": 1,
+          "end": 10
+        },
+        {
+          "word": "replays",
+          "at": 10,
+          "end": 25
+        },
+        {
+          "word": "every",
+          "at": 25,
+          "end": 36
+        },
+        {
+          "word": "test",
+          "at": 36,
+          "end": 45
+        },
+        {
+          "word": "against",
+          "at": 45,
+          "end": 61
+        },
+        {
+          "word": "what",
+          "at": 61,
+          "end": 68
+        },
+        {
+          "word": "it",
+          "at": 68,
+          "end": 73
+        },
+        {
+          "word": "recorded.",
+          "at": 73,
+          "end": 99
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "frames": 146,
+      "startFrame": 1375,
+      "words": [
+        {
+          "word": "Keploy",
+          "at": 0,
+          "end": 12
+        },
+        {
+          "word": "will",
+          "at": 12,
+          "end": 20
+        },
+        {
+          "word": "figure",
+          "at": 20,
+          "end": 32
+        },
+        {
+          "word": "out",
+          "at": 32,
+          "end": 38
+        },
+        {
+          "word": "passes",
+          "at": 38,
+          "end": 50
+        },
+        {
+          "word": "and",
+          "at": 50,
+          "end": 56
+        },
+        {
+          "word": "failures",
+          "at": 56,
+          "end": 72
+        },
+        {
+          "word": "together,",
+          "at": 72,
+          "end": 93
+        },
+        {
+          "word": "so",
+          "at": 93,
+          "end": 99
+        },
+        {
+          "word": "nothing",
+          "at": 99,
+          "end": 113
+        },
+        {
+          "word": "slips",
+          "at": 113,
+          "end": 139
+        },
+        {
+          "word": "through.",
+          "at": 139,
+          "end": 146
+        }
+      ]
+    },
+    {
+      "name": "payoff",
+      "frames": 85,
+      "startFrame": 1521,
+      "words": [
+        {
+          "word": "Find",
+          "at": 1,
+          "end": 10
+        },
+        {
+          "word": "what",
+          "at": 10,
+          "end": 20
+        },
+        {
+          "word": "breaks",
+          "at": 20,
+          "end": 32
+        },
+        {
+          "word": "before",
+          "at": 32,
+          "end": 46
+        },
+        {
+          "word": "your",
+          "at": 46,
+          "end": 55
+        },
+        {
+          "word": "users",
+          "at": 55,
+          "end": 68
+        },
+        {
+          "word": "do.",
+          "at": 68,
+          "end": 77
+        }
+      ]
+    }
+  ]
+}

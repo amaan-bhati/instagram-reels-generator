@@ -1,0 +1,46 @@
+{
+  "_comment": "whisper.cpp base.en artefacts, shared by every take. Merges join consecutive tokens into one word and keep the first token's start with the last token's end, so the corrected word still lights at the moment it is actually spoken. Substitutions are per word. Entries that do not match a given take are simply no-ops.",
+  "merge": [
+    [
+      [
+        "K",
+        "ep",
+        "l",
+        "oy"
+      ],
+      "Keploy"
+    ],
+    [
+      [
+        "you",
+        "'re"
+      ],
+      "you're"
+    ],
+    [
+      [
+        "regress",
+        "ions"
+      ],
+      "regressions"
+    ],
+    [
+      [
+        "segreg",
+        "ates"
+      ],
+      "segregates"
+    ],
+    [
+      [
+        "repl",
+        "ays"
+      ],
+      "replays"
+    ]
+  ],
+  "substitute": {
+    "Kepler": "Keploy",
+    "Kepler,": "Keploy,"
+  }
+}

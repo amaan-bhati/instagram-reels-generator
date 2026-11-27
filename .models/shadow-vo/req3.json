@@ -1,0 +1,1 @@
+{"text": "[curious] So, how are you testing today? [pause] [warm] Try Keploy for catching regressions before they reach your real users.", "model_id": "eleven_v4", "seed": 7, "previous_text": "Or let your agent verify the code before it opens a PR.", "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0, "use_speaker_boost": true, "speed": 1.0}}

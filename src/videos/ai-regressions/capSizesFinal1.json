@@ -1,0 +1,13 @@
+{
+  "intro": 50,
+  "hook": 36,
+  "blastEdit": 50,
+  "blastBreak": 48,
+  "aiUsers": 46,
+  "question": 48,
+  "keployUsers": 50,
+  "record": 42,
+  "generate": 46,
+  "replay": 50,
+  "verify": 48
+}

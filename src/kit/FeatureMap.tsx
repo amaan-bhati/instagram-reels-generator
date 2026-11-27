@@ -20,15 +20,6 @@ const COLS = 3;
 const MAP_W = TILE_W * COLS + GAP * (COLS - 1); // 895
 const MAP_H = TILE_H * 2 + GAP; // 284
 
-const pos = (i: number) => ({
-  x: (i % COLS) * (TILE_W + GAP),
-  y: Math.floor(i / COLS) * (TILE_H + GAP),
-});
-const center = (i: number) => {
-  const p = pos(i);
-  return {cx: p.x + TILE_W / 2, cy: p.y + TILE_H / 2};
-};
-
 const look = (s: TileState) => {
   if (s === 'broken')
     return {bg: C.exposedBg, bd: 'rgba(220,38,38,0.42)', fg: C.exposed, icon: '✕', label: 'BROKEN'};
@@ -57,9 +48,41 @@ export const FeatureMap: React.FC<{
    * the eye nothing to parse.
    */
   labelMode?: 'text' | 'skeleton';
-}> = ({features, source, rippleAt, labelMode = 'text'}) => {
+  /**
+   * Tile geometry. Defaults are the original 895x284 map, so every earlier
+   * variant keeps its exact layout; the v11 cut passes bigger numbers to use
+   * the vertical room the caption move freed up.
+   */
+  tileW?: number;
+  tileH?: number;
+  gap?: number;
+  /** scales the type inside a tile along with the tile */
+  textScale?: number;
+}> = ({
+  features,
+  source,
+  rippleAt,
+  labelMode = 'text',
+  tileW = TILE_W,
+  tileH = TILE_H,
+  gap = GAP,
+  textScale = 1,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+
+  /** the status label stops growing before it stops fitting. See below. */
+  const labelScale = Math.min(textScale, 1.45);
+  const mapW = tileW * COLS + gap * (COLS - 1);
+  const mapH = tileH * 2 + gap;
+  const pos = (i: number) => ({
+    x: (i % COLS) * (tileW + gap),
+    y: Math.floor(i / COLS) * (tileH + gap),
+  });
+  const center = (i: number) => {
+    const p = pos(i);
+    return {cx: p.x + tileW / 2, cy: p.y + tileH / 2};
+  };
 
   const state = (f: Feature): TileState =>
     f.breaksAt !== undefined && frame >= f.breaksAt ? 'broken' : f.state;
@@ -67,7 +90,7 @@ export const FeatureMap: React.FC<{
   const src = center(source);
 
   return (
-    <div style={{position: 'relative', width: MAP_W, height: MAP_H}}>
+    <div style={{position: 'relative', width: mapW, height: mapH}}>
       {/*
         The shockwave. Centre-to-centre connector lines read badly here: the
         tiles sit on top of them: so the blast radius is drawn literally:
@@ -75,8 +98,8 @@ export const FeatureMap: React.FC<{
         broken as the wave reaches it.
       */}
       <svg
-        width={MAP_W}
-        height={MAP_H}
+        width={mapW}
+        height={mapH}
         style={{position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none'}}
       >
         {[0, 18].map((off) => {
@@ -119,8 +142,8 @@ export const FeatureMap: React.FC<{
               position: 'absolute',
               left: p.x,
               top: p.y,
-              width: TILE_W,
-              height: TILE_H,
+              width: tileW,
+              height: tileH,
               background: l.bg,
               border: `2px solid ${l.bd}`,
               borderRadius: radius.md,
@@ -132,16 +155,16 @@ export const FeatureMap: React.FC<{
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
-              gap: 12,
-              padding: '0 24px',
+              gap: 12 * textScale,
+              padding: `0 ${Math.round(24 * textScale)}px`,
             }}
           >
             {labelMode === 'skeleton' ? (
               <span
                 style={{
                   display: 'block',
-                  width: 108 + ((i * 37) % 62),
-                  height: 13,
+                  width: (108 + ((i * 37) % 62)) * textScale,
+                  height: 13 * textScale,
                   borderRadius: 99,
                   background: grad.skeleton,
                   backgroundSize: '320% 100%',
@@ -149,21 +172,40 @@ export const FeatureMap: React.FC<{
                 }}
               />
             ) : (
-              <span style={{fontFamily: mono, fontSize: 23, fontWeight: 500, color: C.text}}>
+              <span
+                style={{fontFamily: mono, fontSize: 23 * textScale, fontWeight: 500, color: C.text}}
+              >
                 {f.label}
               </span>
             )}
-            <span style={{display: 'flex', alignItems: 'center', gap: 10}}>
-              <span style={{fontFamily: sans, fontSize: 24, fontWeight: 700, color: l.fg}}>
+            {/*
+              The status row scales more slowly than the tile does.
+              At the full textScale "AI EDITED" plus its glyph came to 307px
+              inside a 298px tile and wrapped onto two lines, which reads as a
+              layout bug rather than as a bigger label. Capped at 1.45 it fits
+              on one line at any tile size this component is used at.
+            */}
+            <span
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10 * labelScale,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <span
+                style={{fontFamily: sans, fontSize: 24 * labelScale, fontWeight: 700, color: l.fg}}
+              >
                 {l.icon}
               </span>
               <span
                 style={{
                   fontFamily: sans,
-                  fontSize: 21,
+                  fontSize: 21 * labelScale,
                   fontWeight: 700,
                   letterSpacing: 1,
                   color: l.fg,
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {l.label}

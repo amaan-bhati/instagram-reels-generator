@@ -1,0 +1,25 @@
+KEPLOY THUMBNAIL: Giant number cropped by the frame
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: the number "4.15" in off-white, set so its height is about 130% of the frame, cropped by the top and bottom edges, starting at x=330 and running off the right edge. Its decimal point is a solid orange square. A narrow solid near-black strip on the left, x=0 to x=300, separated by a 2px muted-grey vertical rule, holds, top to bottom at x=40: the logo; then the headline in off-white, 54px, four lines:
+12 TESTS.
+POSTGRES
+OFF.
+4.15 S.
+then at the bottom of the strip a monospace label in muted grey, 18px, three lines:
+REAL TRAFFIC
+REPLAYED BY
+KEPLOY
+On-image text, exactly: "4.15", "12 TESTS.", "POSTGRES", "OFF.", "4.15 S.", "REAL TRAFFIC", "REPLAYED BY", "KEPLOY".
+FACT CHECK: from one real run on 2026-11-25 (Go + Postgres service): 12 recorded requests replayed with Postgres stopped, 12 passed in 4.15 s. Do not change these numbers.
+LOGO: top of the left strip, 150px wide, at x=40, y=40.
+STORY (one glance): A real replay of 12 real requests took 4.15 seconds with the database switched off.
+ORANGE ONLY ON: the decimal point of 4.15 only.
+
+READABILITY: must read at 160px: "4.15" and "12 TESTS." Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no stopwatch, no clock, no speed lines.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.

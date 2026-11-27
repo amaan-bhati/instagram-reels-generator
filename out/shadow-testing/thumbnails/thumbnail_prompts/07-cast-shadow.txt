@@ -1,0 +1,19 @@
+KEPLOY THUMBNAIL: Edge strip + big field (shadow-puppet metaphor)
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: a narrow left strip, x=0 to x=200, solid orange (the one accent), holding the logo at the top in its exact colours on a small off-white rounded panel, and the monospace label "SHADOW TESTING" running vertically bottom to top in near-black, 22px. The big field (x=200 to x=1280): a flat off-white cut-paper shape of a pair of code braces "{ }" standing on a thin off-white floor line at y=560, centred at x=520, 220px tall. From it, a long flat muted-grey shadow falls to the right across the floor and up the back, and the shadow's silhouette becomes a skyline of a small city of plain rectangular buildings: the code casts the shape of production.
+Top right of the field, flush right at x=1220, y=70, the headline in off-white, 80px, two lines, right-aligned:
+TEST IT IN
+THE SHADOW
+On-image text, exactly: "SHADOW TESTING", "TEST IT IN", "THE SHADOW".
+LOGO: top of the orange strip on an off-white panel, 150px wide.
+STORY (one glance): Your code casts the shape of production; you test it there, not in production.
+ORANGE ONLY ON: the left strip only.
+
+READABILITY: must read at 160px: "TEST IT IN THE SHADOW" and the braces casting a city. Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no light source drawn, no lamp, no realistic shading; the shadow is one flat grey shape.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.

@@ -1,7 +1,8 @@
 import React from 'react';
 import {Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {breathe, settle} from '../lib/anim';
-import {colors as C, deps as DEP_COLOR, highlight, radius, shadow} from '../theme';
+import {colors as C, depBrand, deps as DEP_COLOR, highlight, radius, shadow} from '../theme';
+import {DepLogo, type DepLogoKey} from './DepLogo';
 import {mono, sans} from './fonts';
 
 /**
@@ -12,11 +13,21 @@ import {mono, sans} from './fonts';
  */
 export type FlowPhase = 'direct' | 'record' | 'replay';
 
-export type DepKey = keyof typeof DEP_COLOR;
+/**
+ * `deps` covers the hand drawn glyph set (postgres/redis/mail) and `depBrand`
+ * the real logo set (postgres/redis/stripe). A card can be either, so the key
+ * is the union and the palette is chosen by the `logos` prop.
+ */
+export type DepKey = keyof typeof DEP_COLOR | keyof typeof depBrand;
 export type Dep = {key: DepKey; name: string; latency: string; calls: string; fill: number};
 
-const W = 900;
-const DEP_X = [0, 306, 612];
+/** Layout widths. `tall` fills the v11 content band; the others are unchanged. */
+const WIDTHS = {twoCard: 900, oneCard: 900, tall: 936} as const;
+const DEP_XS = {
+  twoCard: [0, 306, 612],
+  oneCard: [0, 306, 612],
+  tall: [0, 318, 636],
+} as const;
 
 /**
  * Two layouts.
@@ -41,9 +52,19 @@ const LAYOUTS = {
     hub: {y: 176, h: 118, w: 600},
     dep: {y: 398, h: 132, w: 288},
   },
+  /*
+   * v11. Same three tiers, given the room the caption move freed up: 936px of
+   * height against oneCard's 530. The gaps between tiers grew more than the
+   * cards did, because the note was that the pieces sit too close together
+   * rather than that they are too small.
+   */
+  tall: {
+    req: null,
+    app: {y: 0, h: 150, w: 780},
+    hub: {y: 306, h: 206, w: 760},
+    dep: {y: 742, h: 330, w: 300},
+  },
 } as const;
-
-const cx = W / 2;
 
 /** Smooth S curve, which is what the reference uses instead of right angles. */
 const curve = (sx: number, sy: number, dx: number, dy: number) => {
@@ -59,7 +80,7 @@ const cubicAt = (sx: number, sy: number, dx: number, dy: number, t: number) => {
 };
 const frac = (x: number) => x - Math.floor(x);
 
-const Glyph: React.FC<{k: DepKey; color: string}> = ({k, color}) => {
+const Glyph: React.FC<{k: keyof typeof DEP_COLOR; color: string}> = ({k, color}) => {
   if (k === 'mail') {
     return (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9">
@@ -88,13 +109,14 @@ const Glyph: React.FC<{k: DepKey; color: string}> = ({k, color}) => {
 
 const Card: React.FC<{
   box: {y: number; h: number; w: number};
+  cx: number;
   k: number;
   bd: string;
   bg?: string;
   glow?: string;
   dashed?: boolean;
   children: React.ReactNode;
-}> = ({box, k, bd, bg = C.bg, glow, dashed, children}) => (
+}> = ({box, cx, k, bd, bg = C.bg, glow, dashed, children}) => (
   <div
     style={{
       position: 'absolute',
@@ -137,13 +159,55 @@ export const DepFlow: React.FC<{
   hubAt?: number;
   /** omit entirely to label the card with nothing but the app name */
   route?: {method: string; path: string; status?: string};
-  /** 'oneCard' folds the route into the app card and drops the request tier */
-  cards?: 'twoCard' | 'oneCard';
+  /**
+   * 'oneCard' folds the route into the app card and drops the request tier.
+   * 'tall' is oneCard scaled up for the v11 band.
+   */
+  cards?: 'twoCard' | 'oneCard' | 'tall';
   app: string;
   dependencies: Dep[];
   flowAt?: number;
-}> = ({phase, hubAt = 0, route, app, dependencies, flowAt = 8, cards = 'twoCard'}) => {
+  /** real service marks and brand colours instead of the hand drawn glyphs */
+  logos?: boolean;
+  /** override the hub's status line, e.g. 'REPLAYING' instead of the default */
+  hubLabel?: string;
+}> = ({
+  phase,
+  hubAt = 0,
+  route,
+  app,
+  dependencies,
+  flowAt = 8,
+  cards = 'twoCard',
+  logos = false,
+  hubLabel,
+}) => {
   const L = LAYOUTS[cards];
+  const W = WIDTHS[cards];
+  const DEP_X = DEP_XS[cards];
+  const cx = W / 2;
+  const big = cards === 'tall';
+  /** brand palette when the real marks are in use, hand drawn palette otherwise */
+  const paint = (k: DepKey) =>
+    (logos ? depBrand[k as keyof typeof depBrand] : DEP_COLOR[k as keyof typeof DEP_COLOR]) ??
+    DEP_COLOR.postgres;
+
+  /*
+   * With real logos the brand colour goes on the MARK ONLY, and the card edge
+   * and the connector into it go neutral.
+   *
+   * Redis brand red is #FF4438, and a red bordered card fed by a red
+   * connector read as a failing dependency in the first render. It is not a
+   * theoretical clash: by this point the reel has spent twenty seconds
+   * teaching that red means broken, in the failure banner and across the blast
+   * map, so the eye arrives already trained.
+   *
+   * Nothing is lost by going neutral. The colour coding existed to tell three
+   * simultaneous call paths apart, and these three do not cross: each curve
+   * ends at the card directly beneath it. The logo is now doing the
+   * identifying, which it does better than a coloured stroke ever did.
+   */
+  const stroke = (k: DepKey) => (logos ? C.textDim : paint(k).line);
   const REQ = L.req;
   const APP = L.app;
   const HUB = L.hub;
@@ -187,7 +251,7 @@ export const DepFlow: React.FC<{
           key={j}
           cx={px}
           cy={py}
-          r={6.5}
+          r={big ? 8 : 6.5}
           fill={color}
           opacity={frame >= startAt ? fade : 0}
         />
@@ -209,7 +273,7 @@ export const DepFlow: React.FC<{
         {/* the app's own call paths. They run through the reserved hub band, so
             Keploy can land on top of them without moving anything. */}
         {dependencies.map((d, i) => {
-          const col = DEP_COLOR[d.key];
+          const col = {...paint(d.key), line: stroke(d.key)};
           const dx = DEP_X[i] + DEP.w / 2;
           const from = hubHere ? hubBottom : appBottom;
           return (
@@ -239,7 +303,7 @@ export const DepFlow: React.FC<{
       </svg>
 
       {REQ && route ? (
-        <Card box={REQ} k={reqK} bd={C.codeStroke}>
+        <Card box={REQ} cx={cx} k={reqK} bd={C.codeStroke}>
           <span
             style={{
               fontFamily: mono,
@@ -262,8 +326,12 @@ export const DepFlow: React.FC<{
       ) : null}
 
       {/* the app. In oneCard mode its route is folded in rather than stacked above it. */}
-      <Card box={APP} k={appK} bd={C.codeStroke}>
-        <span style={{fontFamily: sans, fontSize: 30, fontWeight: 700, color: C.text}}>{app}</span>
+      <Card box={APP} cx={cx} k={appK} bd={C.codeStroke}>
+        <span
+          style={{fontFamily: sans, fontSize: big ? 42 : 30, fontWeight: 700, color: C.text}}
+        >
+          {app}
+        </span>
         {REQ || !route ? null : (
           <span
             style={{
@@ -281,7 +349,9 @@ export const DepFlow: React.FC<{
           </span>
         )}
         {replay ? (
-          <span style={{fontFamily: sans, fontSize: 21, fontWeight: 600, color: C.textDim}}>
+          <span
+            style={{fontFamily: sans, fontSize: big ? 28 : 21, fontWeight: 600, color: C.textDim}}
+          >
             under test
           </span>
         ) : null}
@@ -291,6 +361,7 @@ export const DepFlow: React.FC<{
       {hubHere ? (
         <Card
           box={HUB}
+          cx={cx}
           k={hubK}
           bd="rgba(232,89,14,0.45)"
           bg="rgba(232,89,14,0.05)"
@@ -298,8 +369,10 @@ export const DepFlow: React.FC<{
         >
           <span style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
             <span style={{display: 'flex', alignItems: 'center', gap: 15}}>
-              <Img src={staticFile('keploy-mark.svg')} style={{height: 44}} />
-              <span style={{fontFamily: sans, fontSize: 32, fontWeight: 700, color: C.text}}>
+              <Img src={staticFile('keploy-mark.svg')} style={{height: big ? 58 : 44}} />
+              <span
+                style={{fontFamily: sans, fontSize: big ? 44 : 32, fontWeight: 700, color: C.text}}
+              >
                 Keploy proxy
               </span>
             </span>
@@ -309,7 +382,7 @@ export const DepFlow: React.FC<{
                 alignItems: 'center',
                 gap: 10,
                 fontFamily: sans,
-                fontSize: 21,
+                fontSize: big ? 28 : 21,
                 fontWeight: 700,
                 letterSpacing: 1.2,
                 color: replay ? C.orangeDeep : C.exposed,
@@ -317,14 +390,14 @@ export const DepFlow: React.FC<{
             >
               <span
                 style={{
-                  width: 12,
-                  height: 12,
+                  width: big ? 15 : 12,
+                  height: big ? 15 : 12,
                   borderRadius: 99,
                   background: replay ? C.orangeDeep : C.exposed,
                   opacity: 0.45 + pulse * 0.55,
                 }}
               />
-              {replay ? 'REPLAYING EVERY ONE' : 'RECORDING'}
+              {hubLabel ?? (replay ? 'REPLAYING EVERY ONE' : 'RECORDING')}
             </span>
           </span>
         </Card>
@@ -345,9 +418,9 @@ export const DepFlow: React.FC<{
             style={{
               position: 'absolute',
               left: -6,
-              top: DEP.y - 38,
+              top: DEP.y - (big ? 52 : 38),
               width: W + 12,
-              height: DEP.h + 56,
+              height: DEP.h + (big ? 74 : 56),
               border: `2px dashed rgba(196,116,10,0.55)`,
               borderRadius: radius.lg,
               background: 'rgba(196,116,10,0.035)',
@@ -359,7 +432,7 @@ export const DepFlow: React.FC<{
               position: 'absolute',
               left: 0,
               width: W,
-              top: DEP.y - 50,
+              top: DEP.y - (big ? 68 : 50),
               textAlign: 'center',
               opacity: settle(frame, fps, hubAt + 14),
             }}
@@ -367,7 +440,7 @@ export const DepFlow: React.FC<{
             <span
               style={{
                 fontFamily: sans,
-                fontSize: 20,
+                fontSize: big ? 28 : 20,
                 fontWeight: 700,
                 letterSpacing: 1.4,
                 color: C.orangeDeep,
@@ -385,7 +458,7 @@ export const DepFlow: React.FC<{
 
       {/* the dependencies */}
       {dependencies.map((d, i) => {
-        const col = DEP_COLOR[d.key];
+        const col = paint(d.key);
         const k = settle(frame, fps, 10 + i * 5);
         return (
           <div
@@ -397,10 +470,10 @@ export const DepFlow: React.FC<{
               width: DEP.w,
               height: DEP.h,
               background: C.bg,
-              border: `2px ${replay ? 'dashed' : 'solid'} ${col.line}`,
+              border: `2px ${replay ? 'dashed' : 'solid'} ${logos ? C.codeStroke : col.line}`,
               borderRadius: radius.lg,
               boxShadow: `${shadow.lift}, ${highlight}`,
-              padding: '16px 18px',
+              padding: big ? '24px 24px' : '16px 18px',
               opacity: k,
               transform: `scale(${0.95 + k * 0.05})`,
               display: 'flex',
@@ -408,12 +481,24 @@ export const DepFlow: React.FC<{
               justifyContent: 'space-between',
             }}
           >
-            <div style={{display: 'flex', alignItems: 'center', gap: 13}}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: big ? 'flex-start' : 'center',
+                flexDirection: big ? 'column' : 'row',
+                gap: big ? 16 : 13,
+              }}
+            >
+              {/*
+                The real mark, when the caller asks for it. The hand drawn glyph
+                said "a database"; the logo says "your Postgres", and that
+                recognition is the whole reason for the swap.
+              */}
               <span
                 style={{
-                  width: 46,
-                  height: 46,
-                  borderRadius: 12,
+                  width: big ? 66 : 46,
+                  height: big ? 66 : 46,
+                  borderRadius: big ? 16 : 12,
                   background: col.tint,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -421,13 +506,25 @@ export const DepFlow: React.FC<{
                   flexShrink: 0,
                 }}
               >
-                <Glyph k={d.key} color={col.line} />
+                {logos ? (
+                  <DepLogo k={d.key as DepLogoKey} size={big ? 40 : 30} color={col.line} />
+                ) : (
+                  <Glyph k={d.key as keyof typeof DEP_COLOR} color={col.line} />
+                )}
               </span>
-              <span style={{display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0}}>
+              <span
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: big ? 5 : 3,
+                  minWidth: 0,
+                  width: big ? '100%' : undefined,
+                }}
+              >
                 <span
                   style={{
                     fontFamily: sans,
-                    fontSize: 21,
+                    fontSize: big ? 31 : 21,
                     fontWeight: 700,
                     color: C.text,
                     whiteSpace: 'nowrap',
@@ -437,18 +534,18 @@ export const DepFlow: React.FC<{
                 >
                   {d.name}
                 </span>
-                <span style={{fontFamily: mono, fontSize: 18, color: C.textDim}}>
+                <span style={{fontFamily: mono, fontSize: big ? 25 : 18, color: C.textDim}}>
                   {replay ? 'mocked' : d.calls}
                 </span>
               </span>
               <span
                 style={{
-                  marginLeft: 'auto',
-                  paddingLeft: 8,
+                  marginLeft: big ? undefined : 'auto',
+                  paddingLeft: big ? 0 : 8,
                   fontFamily: sans,
-                  fontSize: 20,
+                  fontSize: big ? 28 : 20,
                   fontWeight: 700,
-                  color: col.text,
+                  color: logos ? C.text : col.text,
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
                 }}
@@ -456,12 +553,19 @@ export const DepFlow: React.FC<{
                 {d.latency}
               </span>
             </div>
-            <div style={{height: 8, borderRadius: 99, background: C.bgDeep, overflow: 'hidden'}}>
+            <div
+              style={{
+                height: big ? 11 : 8,
+                borderRadius: 99,
+                background: C.bgDeep,
+                overflow: 'hidden',
+              }}
+            >
               <div
                 style={{
                   height: '100%',
                   width: `${d.fill * 100 * Math.min(1, Math.max(0, (frame - 18 - i * 5) / 22))}%`,
-                  background: col.line,
+                  background: logos ? C.textDim : col.line,
                   borderRadius: 99,
                 }}
               />

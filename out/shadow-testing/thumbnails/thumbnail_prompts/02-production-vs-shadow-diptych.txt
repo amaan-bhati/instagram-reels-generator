@@ -1,0 +1,19 @@
+KEPLOY THUMBNAIL: Before / after diptych
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: two equal halves split by a hard vertical seam at x=640 (a 2px off-white line, full height). LEFT half: a flat, front-facing system diagram in solid off-white: one rounded rectangle (the app, 180x80) at the centre of the half, with seven small solid rounded squares (dependencies, 44x44) fanned in an arc to its right, each joined to it by a 3px off-white line, and a tight cluster of about 40 small solid off-white dots (users) to its left joined by four thin lines. RIGHT half: the identical diagram, same size and position mirrored across the seam, drawn only as 2px dashed muted-grey outlines with no fill: the shadow copy. On the right diagram's app rectangle, one solid orange square check mark, 56x56, top-right corner of the rectangle.
+Top of each half, centred, a monospace label 24px: left "PRODUCTION" in off-white, right "SHADOW" in muted grey.
+Bottom centre across both halves, the headline in off-white, 78px, one line, centred at y=600:
+SHADOW TEST LLM CODE
+On-image text, exactly: "PRODUCTION", "SHADOW", "SHADOW TEST LLM CODE".
+LOGO: bottom-left corner, 140px wide, 40px from the bottom and left edges.
+STORY (one glance): Production on the left, its lifeless grey copy on the right, and the copy is where the test passes.
+ORANGE ONLY ON: the single check mark on the shadow side.
+
+READABILITY: must read at 160px: "SHADOW TEST LLM CODE" and the solid-vs-dashed contrast. Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no colours on the dependency squares, no real service logos, no shadows under the diagrams.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.

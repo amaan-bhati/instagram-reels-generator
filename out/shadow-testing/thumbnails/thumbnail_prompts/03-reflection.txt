@@ -1,0 +1,22 @@
+KEPLOY THUMBNAIL: Mirror / reflection symmetry
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: a thin off-white horizon line across the full width at y=380. ABOVE the line: twelve horizontal bars of varying lengths (code lines, 14px tall, rounded ends, left-aligned at x=520 with indents of 0, 40 or 80px), solid off-white at 60% opacity, cropped by the top edge so only the bottom nine show. BELOW the line: the same bars mirrored as a reflection, each drawn as a 2px dashed muted-grey outline; the fifth bar below the line is filled solid orange: the one line the shadow catches.
+Left column, x=60, vertically centred on the horizon: the headline in off-white, 92px, three lines, flush left:
+CATCH IT
+IN THE
+SHADOW
+Under it at x=60, y=640, a monospace label in muted grey, 20px:
+SHADOW TESTING FOR LLM-GENERATED CODE
+On-image text, exactly: "CATCH IT", "IN THE", "SHADOW", "SHADOW TESTING FOR LLM-GENERATED CODE".
+LOGO: top-right corner, 140px wide, 44px from the top and right edges.
+STORY (one glance): The code and its shadow reflection; the reflection is where the bad line shows up.
+ORANGE ONLY ON: the one filled bar below the horizon.
+
+READABILITY: must read at 160px: "CATCH IT IN THE SHADOW" and the single orange bar. Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no water texture, no ripple, no blur on the reflection.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.
