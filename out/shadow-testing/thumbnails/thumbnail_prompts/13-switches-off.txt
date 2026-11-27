@@ -1,0 +1,23 @@
+KEPLOY THUMBNAIL: Swiss grid, row of objects (switches all off)
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels, cream #EDEAE3 only for paper objects where stated. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+SHADOW EFFECT ON "SHADOW TESTING": the words SHADOW TESTING carry a hard, flat drop shadow: an exact copy of the same letters placed directly behind them, offset 8px right and 8px down, filled solid muted grey #9A9AA2, with no blur, no softness, no gradient and no outline. The shadow copy reads as the word's twin, crisp and graphic, like a two-colour screen print.
+
+COMPOSITION: a horizontal row of four flat, front-facing wall light switches, each a 150x220 off-white rounded plate with its toggle in the DOWN (off) position, evenly spaced from x=470 to x=1220, top at y=180. Under each, a monospace label in muted grey, 20px: "DATABASE", "CACHE", "QUEUE", "PAYMENTS". To the right of the last switch, at x=1150, y=470, a solid orange square 70x70 with an off-white tick: the tests still pass.
+Left column, flush left at x=60: the headline in off-white, 92px, two lines, top at y=180:
+SHADOW
+TESTING
+with its hard flat grey shadow; under it at y=430, the support line in off-white condensed caps, 40px, two lines:
+EVERYTHING OFF.
+TESTS STILL PASS.
+On-image text, exactly: "SHADOW", "TESTING", "EVERYTHING OFF.", "TESTS STILL PASS.", "DATABASE", "CACHE", "QUEUE", "PAYMENTS".
+LOGO: top-left corner, 140px wide, 50px from the top and left edges.
+STORY (one glance): Every real dependency switched off, and the tests still pass.
+ORANGE ONLY ON: the tick square only.
+
+READABILITY: must read at 160px: "SHADOW TESTING" and the four switches as shapes. Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter, no soft or blurred drop shadows (the only shadow is the hard flat offset on SHADOW TESTING). Also: no room interior, no wall texture, no light bulbs.
+FIGMA FINISH: retype all text with real fonts (rebuild the SHADOW TESTING shadow as a duplicate text layer offset as stated), place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.

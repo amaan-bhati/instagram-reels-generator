@@ -1,0 +1,18 @@
+KEPLOY THUMBNAIL: Triptych
+(Attach the Keploy logo file with this prompt.)
+
+YouTube thumbnail, 1280x720, 16:9. Premium editorial graphic design for a developer-tool brand (Stripe Sessions, Linear, Vercel, Raycast campaign art; Swiss poster style). Flat 2D, perfectly front-facing, crisp vector-clean, NO 3D, NO perspective, NO depth effects. Use the attached Keploy logo exactly as provided; do not redraw, restyle, recolor or distort it.
+PALETTE: solid flat near-black background #0E0E10 (no grid, no glow, no gradient, no noise). Off-white #F2F2F2 for main type and shapes, muted grey #9A9AA2 for secondary shapes and labels. ONE accent colour: the exact orange sampled from the attached Keploy logo, used only where stated below.
+TYPE: headline in a heavy condensed grotesque (style of Druk Bold / Neue Haas Grotesk Display Black), ALL CAPS, leading about 0.9. Labels in a monospace (JetBrains Mono style), uppercase, wide tracking. No thin weights, no more than these two families. Every word spelled exactly as written below; no other text anywhere.
+
+COMPOSITION: three equal vertical panels, 380px wide each with 30px gaps, from x=40 to x=1240, y=160 to y=560, each panel outlined by a 2px muted-grey rule, no fill. PANEL 1: a flat horizontal stream of about 30 short off-white dashes of varying length flowing left to right (real traffic). PANEL 2: a 2px dashed orange rounded rectangle enclosing six small solid off-white squares in a 3x2 grid (dependencies, isolated). PANEL 3: a vertical column of eight small off-white square check boxes, each with an off-white tick, evenly spaced. Under each panel, centred, a monospace label in off-white, 24px: "RECORD", "ISOLATE", "REPLAY".
+Above the panels, flush left at x=40, y=60, the headline in off-white, 76px, one line:
+VERIFY LLM CODE. FAST.
+On-image text, exactly: "VERIFY LLM CODE. FAST.", "RECORD", "ISOLATE", "REPLAY".
+LOGO: top-right corner, 150px wide, aligned with the headline baseline.
+STORY (one glance): Real traffic recorded, the dependencies boxed off, the tests replayed: the whole method in three panels.
+ORANGE ONLY ON: the dashed rectangle in the middle panel.
+
+READABILITY: must read at 160px: "VERIFY LLM CODE. FAST." and the three panel labels as shapes. Everything important inside the central 70%; keep the bottom-right 200x80px empty (duration badge).
+AVOID: no 3D, no isometric, no perspective, no depth of field, no tilt (unless stated), no terminal windows, no traffic-light dots, no browser frames, no screenshots, no glow, no radial glow, no grid (unless stated), no gradients, no neon, no lens flare, no light rays, no sparkles, no particles, no bokeh, no robots, no AI brains, no circuits, no holograms, no server racks, no cloud icons, no database cylinders, no mascots, no people, no hands, no faces, no emoji, no icons, no arrows, no pills or badges, no extra text, no gibberish, no misspellings, no lorem ipsum, no redrawn/invented logos, no third-party logos, no watermark, no stock-photo look, no glossy plastic, no chrome, no clutter. Also: no arrows between panels, no icons inside the boxes.
+FIGMA FINISH: retype all text with real fonts, place the real logo, match orange exactly, export 1280x720 PNG < 2 MB, check at 160px.
