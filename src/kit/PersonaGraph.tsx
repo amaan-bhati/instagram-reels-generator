@@ -116,6 +116,17 @@ export const PersonaGraph: React.FC<{
   spread?: number;
   /** node radius, if the count-derived default is wrong for the box */
   nodeR?: number;
+  /**
+   * Faint, UNCONNECTED nodes scattered around the connected ones.
+   *
+   * The cases the hub never considered. They carry no spoke and no travelling
+   * dot, which is the whole distinction being drawn: reachable versus missed.
+   * Laid out on the same rings as a graph of `count + ghosts` so they interleave
+   * with the real nodes rather than forming an obvious outer band.
+   */
+  ghosts?: number;
+  /** frame the ghosts fade up */
+  ghostAt?: number;
 }> = ({
   hub,
   count,
@@ -126,6 +137,8 @@ export const PersonaGraph: React.FC<{
   height = 720,
   spread = 1,
   nodeR,
+  ghosts = 0,
+  ghostAt = 0,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -135,6 +148,15 @@ export const PersonaGraph: React.FC<{
   const cy = height / 2;
   const hubR = keploy ? 92 : 74;
   const nodes = layout(count, width - 90, height - 90, spread, nodeR);
+  /*
+   * The ghosts are the tail of a LARGER layout, so they sit on the same rings
+   * as the connected nodes and read as part of one population. Sliced off the
+   * end and salted past the real ones so the two sets do not overlap.
+   */
+  const ghostNodes =
+    ghosts > 0
+      ? layout(count + ghosts, width - 90, height - 90, spread, nodeR).slice(count)
+      : [];
 
   const hubK = settle(frame, fps, hubAt);
   const pulse = breathe(frame, fps, 1.9);
@@ -217,6 +239,39 @@ export const PersonaGraph: React.FC<{
               <Bot size={g} color={C.textFaint} />
             ) : (
               <Person size={g} color={C.textFaint} />
+            )}
+          </div>
+        );
+      })}
+
+      {/* the ones it never reached: no spoke, no dot, just there */}
+      {ghostNodes.map((n, i) => {
+        const k = settle(frame, fps, ghostAt + i * 1.2);
+        if (k <= 0) return null;
+        const g = n.r * 0.98;
+        return (
+          <div
+            key={`gh${i}`}
+            style={{
+              position: 'absolute',
+              left: cx + n.x - n.r,
+              top: cy + n.y - n.r,
+              width: n.r * 2,
+              height: n.r * 2,
+              borderRadius: 999,
+              background: C.bg,
+              border: `2px dashed ${C.dot}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: k * 0.5,
+              transform: `scale(${0.6 + k * 0.4})`,
+            }}
+          >
+            {n.glyph === 'bot' ? (
+              <Bot size={g} color={C.dot} />
+            ) : (
+              <Person size={g} color={C.dot} />
             )}
           </div>
         );

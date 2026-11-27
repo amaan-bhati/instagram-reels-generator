@@ -99,8 +99,9 @@ for (const dep of ['postgres', 'redis', 'stripe']) {
   checks.push({what: `colors.text on the caption highlight (${wash})`, r: ratio(grab('text'), wash), min: 4.5});
   checks.push({what: `colors.textDim on bg (unspoken caption words)`, r: ratio(grab('textDim'), BG), min: 4.5});
 }
-// solid text tokens on the page background
-for (const [t, min] of [['text', 4.5], ['textDim', 4.5], ['orangeDeep', 3.0], ['exposed', 3.0], ['masked', 3.0]]) {
+// solid text tokens on the page background. `ctaAccent` is small body text in
+// the call to action line, so it gets the 4.5 floor, not the 3.0 a shape gets.
+for (const [t, min] of [['text', 4.5], ['textDim', 4.5], ['ctaAccent', 4.5], ['orangeDeep', 3.0], ['exposed', 3.0], ['masked', 3.0]]) {
   checks.push({what: `colors.${t} (${grab(t)}) on bg`, r: ratio(grab(t), BG), min});
 }
 

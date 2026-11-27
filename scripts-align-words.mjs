@@ -32,6 +32,13 @@ const raw = JSON.parse(readFileSync(src, 'utf8')).transcription ?? [];
  * whisper emits punctuation and stray quote marks as their own tokens. They
  * belong to the word before them: a highlight box around a lone full stop
  * looks like a bug, and it steals a beat from the word it follows.
+ *
+ * The same is true of the tail of a contraction or a possessive. base.en
+ * splits "app's" into "app" + "'s" and "you're" into "you" + "'re", which
+ * renders as "app 's" with a gap and two separate highlights. Anything shaped
+ * like an apostrophe followed by letters is a suffix, never a word, so it
+ * glues back the same way punctuation does. That is general: it covers 's, 're,
+ * 've, 'll, 'd, 'm and 't without naming any of them.
  */
 const words = [];
 for (const t of raw) {
@@ -40,7 +47,8 @@ for (const t of raw) {
   const start = t.offsets.from / 1000;
   const end = t.offsets.to / 1000;
   const isPunct = /^[.,!?;:'"’“”)\]]+$/.test(text);
-  if (isPunct && words.length) {
+  const isSuffix = /^['’][a-z]{1,3}$/i.test(text);
+  if ((isPunct || isSuffix) && words.length) {
     // glue to the previous word, and let it keep the punctuation's end time
     const prev = words[words.length - 1];
     prev.word += text.replace(/["“”]/g, '');

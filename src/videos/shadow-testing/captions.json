@@ -1,0 +1,950 @@
+[
+ {
+  "from": 11,
+  "to": 81,
+  "words": [
+   {
+    "word": "Shadow",
+    "at": 15,
+    "end": 22
+   },
+   {
+    "word": "testing",
+    "at": 29,
+    "end": 36
+   },
+   {
+    "word": "is",
+    "at": 39,
+    "end": 41
+   },
+   {
+    "word": "one",
+    "at": 42,
+    "end": 44
+   },
+   {
+    "word": "of",
+    "at": 45,
+    "end": 46
+   },
+   {
+    "word": "the",
+    "at": 48,
+    "end": 56
+   },
+   {
+    "word": "best",
+    "at": 59,
+    "end": 63
+   },
+   {
+    "word": "ways",
+    "at": 65,
+    "end": 70
+   },
+   {
+    "word": "today",
+    "at": 72,
+    "end": 82
+   }
+  ]
+ },
+ {
+  "from": 79,
+  "to": 158,
+  "words": [
+   {
+    "word": "to",
+    "at": 83,
+    "end": 84
+   },
+   {
+    "word": "verify",
+    "at": 87,
+    "end": 96
+   },
+   {
+    "word": "the",
+    "at": 99,
+    "end": 101
+   },
+   {
+    "word": "code",
+    "at": 105,
+    "end": 108
+   },
+   {
+    "word": "your",
+    "at": 111,
+    "end": 116
+   },
+   {
+    "word": "AI",
+    "at": 118,
+    "end": 123
+   },
+   {
+    "word": "agents",
+    "at": 125,
+    "end": 132
+   },
+   {
+    "word": "write.",
+    "at": 135,
+    "end": 146
+   }
+  ]
+ },
+ {
+  "from": 183,
+  "to": 231,
+  "words": [
+   {
+    "word": "It",
+    "at": 187,
+    "end": 189
+   },
+   {
+    "word": "takes",
+    "at": 191,
+    "end": 196
+   },
+   {
+    "word": "minimal",
+    "at": 201,
+    "end": 211
+   },
+   {
+    "word": "effort,",
+    "at": 213,
+    "end": 230
+   }
+  ]
+ },
+ {
+  "from": 229,
+  "to": 298,
+  "words": [
+   {
+    "word": "and",
+    "at": 233,
+    "end": 237
+   },
+   {
+    "word": "it",
+    "at": 239,
+    "end": 242
+   },
+   {
+    "word": "gives",
+    "at": 244,
+    "end": 249
+   },
+   {
+    "word": "you",
+    "at": 251,
+    "end": 254
+   },
+   {
+    "word": "production-like",
+    "at": 261,
+    "end": 273
+   },
+   {
+    "word": "confidence.",
+    "at": 275,
+    "end": 293
+   }
+  ]
+ },
+ {
+  "from": 296,
+  "to": 345,
+  "words": [
+   {
+    "word": "You",
+    "at": 300,
+    "end": 302
+   },
+   {
+    "word": "don't",
+    "at": 305,
+    "end": 310
+   },
+   {
+    "word": "need",
+    "at": 313,
+    "end": 317
+   },
+   {
+    "word": "test",
+    "at": 319,
+    "end": 324
+   },
+   {
+    "word": "scripts,",
+    "at": 326,
+    "end": 346
+   }
+  ]
+ },
+ {
+  "from": 343,
+  "to": 383,
+  "words": [
+   {
+    "word": "a",
+    "at": 347,
+    "end": 348
+   },
+   {
+    "word": "real",
+    "at": 350,
+    "end": 355
+   },
+   {
+    "word": "environment,",
+    "at": 358,
+    "end": 382
+   }
+  ]
+ },
+ {
+  "from": 381,
+  "to": 429,
+  "words": [
+   {
+    "word": "or",
+    "at": 385,
+    "end": 389
+   },
+   {
+    "word": "a",
+    "at": 390,
+    "end": 392
+   },
+   {
+    "word": "lot",
+    "at": 394,
+    "end": 398
+   },
+   {
+    "word": "of",
+    "at": 401,
+    "end": 403
+   },
+   {
+    "word": "token",
+    "at": 408,
+    "end": 413
+   },
+   {
+    "word": "bandwidth",
+    "at": 415,
+    "end": 430
+   }
+  ]
+ },
+ {
+  "from": 427,
+  "to": 494,
+  "words": [
+   {
+    "word": "to",
+    "at": 431,
+    "end": 432
+   },
+   {
+    "word": "reach",
+    "at": 434,
+    "end": 442
+   },
+   {
+    "word": "maximum",
+    "at": 444,
+    "end": 456
+   },
+   {
+    "word": "regression",
+    "at": 458,
+    "end": 470
+   },
+   {
+    "word": "coverage.",
+    "at": 485,
+    "end": 486
+   }
+  ]
+ },
+ {
+  "from": 492,
+  "to": 582,
+  "words": [
+   {
+    "word": "So",
+    "at": 496,
+    "end": 501
+   },
+   {
+    "word": "what's",
+    "at": 511,
+    "end": 516
+   },
+   {
+    "word": "the",
+    "at": 518,
+    "end": 520
+   },
+   {
+    "word": "modern",
+    "at": 523,
+    "end": 532
+   },
+   {
+    "word": "way",
+    "at": 535,
+    "end": 540
+   },
+   {
+    "word": "to",
+    "at": 541,
+    "end": 542
+   },
+   {
+    "word": "shadow",
+    "at": 545,
+    "end": 552
+   },
+   {
+    "word": "test?",
+    "at": 554,
+    "end": 578
+   }
+  ]
+ },
+ {
+  "from": 580,
+  "to": 658,
+  "words": [
+   {
+    "word": "Record",
+    "at": 584,
+    "end": 590
+   },
+   {
+    "word": "real",
+    "at": 592,
+    "end": 600
+   },
+   {
+    "word": "traffic",
+    "at": 602,
+    "end": 614
+   },
+   {
+    "word": "with",
+    "at": 616,
+    "end": 621
+   },
+   {
+    "word": "tools",
+    "at": 625,
+    "end": 629
+   },
+   {
+    "word": "like",
+    "at": 631,
+    "end": 636
+   },
+   {
+    "word": "Keploy,",
+    "at": 637,
+    "end": 659
+   }
+  ]
+ },
+ {
+  "from": 656,
+  "to": 698,
+  "words": [
+   {
+    "word": "and",
+    "at": 660,
+    "end": 662
+   },
+   {
+    "word": "replay",
+    "at": 664,
+    "end": 674
+   },
+   {
+    "word": "it",
+    "at": 676,
+    "end": 679
+   },
+   {
+    "word": "later,",
+    "at": 689,
+    "end": 699
+   }
+  ]
+ },
+ {
+  "from": 696,
+  "to": 769,
+  "words": [
+   {
+    "word": "locally",
+    "at": 700,
+    "end": 715
+   },
+   {
+    "word": "or",
+    "at": 717,
+    "end": 724
+   },
+   {
+    "word": "on",
+    "at": 727,
+    "end": 729
+   },
+   {
+    "word": "non-prod",
+    "at": 733,
+    "end": 742
+   },
+   {
+    "word": "images,",
+    "at": 744,
+    "end": 767
+   }
+  ]
+ },
+ {
+  "from": 767,
+  "to": 835,
+  "words": [
+   {
+    "word": "without",
+    "at": 771,
+    "end": 775
+   },
+   {
+    "word": "any",
+    "at": 777,
+    "end": 782
+   },
+   {
+    "word": "test",
+    "at": 784,
+    "end": 789
+   },
+   {
+    "word": "data",
+    "at": 792,
+    "end": 801
+   },
+   {
+    "word": "or",
+    "at": 804,
+    "end": 806
+   },
+   {
+    "word": "environment.",
+    "at": 820,
+    "end": 825
+   }
+  ]
+ },
+ {
+  "from": 833,
+  "to": 903,
+  "words": [
+   {
+    "word": "In",
+    "at": 837,
+    "end": 838
+   },
+   {
+    "word": "an",
+    "at": 840,
+    "end": 845
+   },
+   {
+    "word": "isolated,",
+    "at": 847,
+    "end": 866
+   },
+   {
+    "word": "secure",
+    "at": 872,
+    "end": 878
+   },
+   {
+    "word": "sandbox,",
+    "at": 881,
+    "end": 902
+   }
+  ]
+ },
+ {
+  "from": 901,
+  "to": 973,
+  "words": [
+   {
+    "word": "it",
+    "at": 905,
+    "end": 907
+   },
+   {
+    "word": "scales",
+    "at": 908,
+    "end": 917
+   },
+   {
+    "word": "to",
+    "at": 918,
+    "end": 919
+   },
+   {
+    "word": "a",
+    "at": 922,
+    "end": 926
+   },
+   {
+    "word": "million",
+    "at": 929,
+    "end": 936
+   },
+   {
+    "word": "agents",
+    "at": 938,
+    "end": 948
+   },
+   {
+    "word": "in",
+    "at": 949,
+    "end": 950
+   },
+   {
+    "word": "parallel.",
+    "at": 953,
+    "end": 965
+   }
+  ]
+ },
+ {
+  "from": 971,
+  "to": 1027,
+  "words": [
+   {
+    "word": "That",
+    "at": 975,
+    "end": 982
+   },
+   {
+    "word": "gives",
+    "at": 984,
+    "end": 987
+   },
+   {
+    "word": "you",
+    "at": 989,
+    "end": 992
+   },
+   {
+    "word": "a",
+    "at": 993,
+    "end": 994
+   },
+   {
+    "word": "reality",
+    "at": 997,
+    "end": 1009
+   },
+   {
+    "word": "check,",
+    "at": 1011,
+    "end": 1025
+   }
+  ]
+ },
+ {
+  "from": 1025,
+  "to": 1081,
+  "words": [
+   {
+    "word": "and",
+    "at": 1029,
+    "end": 1033
+   },
+   {
+    "word": "shifts",
+    "at": 1036,
+    "end": 1042
+   },
+   {
+    "word": "testing",
+    "at": 1045,
+    "end": 1057
+   },
+   {
+    "word": "left.",
+    "at": 1059,
+    "end": 1081
+   }
+  ]
+ },
+ {
+  "from": 1079,
+  "to": 1117,
+  "words": [
+   {
+    "word": "You",
+    "at": 1083,
+    "end": 1085
+   },
+   {
+    "word": "can",
+    "at": 1088,
+    "end": 1090
+   },
+   {
+    "word": "run",
+    "at": 1091,
+    "end": 1093
+   },
+   {
+    "word": "it",
+    "at": 1095,
+    "end": 1100
+   },
+   {
+    "word": "locally",
+    "at": 1103,
+    "end": 1114
+   }
+  ]
+ },
+ {
+  "from": 1115,
+  "to": 1158,
+  "words": [
+   {
+    "word": "before",
+    "at": 1119,
+    "end": 1124
+   },
+   {
+    "word": "you",
+    "at": 1126,
+    "end": 1129
+   },
+   {
+    "word": "even",
+    "at": 1132,
+    "end": 1136
+   },
+   {
+    "word": "commit,",
+    "at": 1147,
+    "end": 1159
+   }
+  ]
+ },
+ {
+  "from": 1156,
+  "to": 1226,
+  "words": [
+   {
+    "word": "or",
+    "at": 1160,
+    "end": 1169
+   },
+   {
+    "word": "in",
+    "at": 1172,
+    "end": 1177
+   },
+   {
+    "word": "CI",
+    "at": 1181,
+    "end": 1190
+   },
+   {
+    "word": "on",
+    "at": 1191,
+    "end": 1196
+   },
+   {
+    "word": "every",
+    "at": 1198,
+    "end": 1208
+   },
+   {
+    "word": "push.",
+    "at": 1219,
+    "end": 1229
+   }
+  ]
+ },
+ {
+  "from": 1224,
+  "to": 1284,
+  "words": [
+   {
+    "word": "So",
+    "at": 1228,
+    "end": 1233
+   },
+   {
+    "word": "you",
+    "at": 1236,
+    "end": 1238
+   },
+   {
+    "word": "test",
+    "at": 1243,
+    "end": 1248
+   },
+   {
+    "word": "things",
+    "at": 1254,
+    "end": 1260
+   },
+   {
+    "word": "before",
+    "at": 1266,
+    "end": 1272
+   },
+   {
+    "word": "anything",
+    "at": 1274,
+    "end": 1284
+   }
+  ]
+ },
+ {
+  "from": 1282,
+  "to": 1339,
+  "words": [
+   {
+    "word": "reaches",
+    "at": 1286,
+    "end": 1296
+   },
+   {
+    "word": "your",
+    "at": 1298,
+    "end": 1303
+   },
+   {
+    "word": "real",
+    "at": 1308,
+    "end": 1312
+   },
+   {
+    "word": "users.",
+    "at": 1315,
+    "end": 1340
+   }
+  ]
+ },
+ {
+  "from": 1337,
+  "to": 1388,
+  "words": [
+   {
+    "word": "That's",
+    "at": 1341,
+    "end": 1347
+   },
+   {
+    "word": "how",
+    "at": 1348,
+    "end": 1353
+   },
+   {
+    "word": "you",
+    "at": 1355,
+    "end": 1356
+   },
+   {
+    "word": "catch",
+    "at": 1358,
+    "end": 1365
+   },
+   {
+    "word": "regressions",
+    "at": 1368,
+    "end": 1385
+   }
+  ]
+ },
+ {
+  "from": 1386,
+  "to": 1447,
+  "words": [
+   {
+    "word": "before",
+    "at": 1390,
+    "end": 1397
+   },
+   {
+    "word": "anything",
+    "at": 1399,
+    "end": 1408
+   },
+   {
+    "word": "goes",
+    "at": 1411,
+    "end": 1416
+   },
+   {
+    "word": "wrong.",
+    "at": 1418,
+    "end": 1427
+   }
+  ]
+ },
+ {
+  "from": 1445,
+  "to": 1500,
+  "words": [
+   {
+    "word": "Or",
+    "at": 1449,
+    "end": 1452
+   },
+   {
+    "word": "let",
+    "at": 1454,
+    "end": 1456
+   },
+   {
+    "word": "your",
+    "at": 1459,
+    "end": 1461
+   },
+   {
+    "word": "agent",
+    "at": 1466,
+    "end": 1471
+   },
+   {
+    "word": "verify",
+    "at": 1477,
+    "end": 1483
+   },
+   {
+    "word": "the",
+    "at": 1485,
+    "end": 1488
+   },
+   {
+    "word": "code",
+    "at": 1492,
+    "end": 1497
+   }
+  ]
+ },
+ {
+  "from": 1498,
+  "to": 1543,
+  "words": [
+   {
+    "word": "before",
+    "at": 1502,
+    "end": 1507
+   },
+   {
+    "word": "it",
+    "at": 1509,
+    "end": 1512
+   },
+   {
+    "word": "opens",
+    "at": 1515,
+    "end": 1519
+   },
+   {
+    "word": "a",
+    "at": 1521,
+    "end": 1524
+   },
+   {
+    "word": "PR.",
+    "at": 1525,
+    "end": 1533
+   }
+  ]
+ },
+ {
+  "from": 1541,
+  "to": 1606,
+  "words": [
+   {
+    "word": "Try",
+    "at": 1545,
+    "end": 1552
+   },
+   {
+    "word": "Keploy",
+    "at": 1555,
+    "end": 1569
+   },
+   {
+    "word": "for",
+    "at": 1572,
+    "end": 1574
+   },
+   {
+    "word": "catching",
+    "at": 1578,
+    "end": 1584
+   },
+   {
+    "word": "regressions",
+    "at": 1586,
+    "end": 1603
+   }
+  ]
+ },
+ {
+  "from": 1604,
+  "to": 1675,
+  "words": [
+   {
+    "word": "before",
+    "at": 1608,
+    "end": 1615
+   },
+   {
+    "word": "they",
+    "at": 1617,
+    "end": 1622
+   },
+   {
+    "word": "reach",
+    "at": 1626,
+    "end": 1629
+   },
+   {
+    "word": "your",
+    "at": 1632,
+    "end": 1634
+   },
+   {
+    "word": "real",
+    "at": 1636,
+    "end": 1641
+   },
+   {
+    "word": "users.",
+    "at": 1646,
+    "end": 1663
+   }
+  ]
+ }
+]

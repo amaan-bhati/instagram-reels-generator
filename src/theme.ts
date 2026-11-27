@@ -41,6 +41,14 @@ export const colors = {
   onBrand: '#FFFFFF',
   /** text sitting on grad.brandLight. Dark, so the fill can be light. */
   onBrandLight: '#7C2D12',
+  /**
+   * The accent inside the call to action line.
+   *
+   * Small body text, so it is held to 4.5:1 rather than the 3:1 a headline or a
+   * shape gets. `orangeDeep` is 3.58:1 and would have failed that; this is the
+   * deep stop of the brand ramp at 4.85:1.
+   */
+  ctaAccent: '#C44A0A',
 
   text: '#1C2434',
   textDim: '#64748B',

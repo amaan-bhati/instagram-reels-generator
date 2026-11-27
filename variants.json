@@ -264,8 +264,36 @@
       "scenes": "src/videos/ai-regressions/scenes/spoken-zara",
       "output": "out/ai-regressions/_silent-masters/spoken-v12-zara-47s.mp4",
       "script": "src/videos/ai-regressions/scripts/SCRIPT-ZARA-V12.md",
-      "status": "current",
+      "status": "superseded",
       "note": "Same script and eleven beats as v11, re-measured against audio/ElevenLabs_regressions-zara-46s.mp3 (46.99s). This read breathes differently rather than uniformly faster: intro grew 136 -> 162f while generate fell 192 -> 149f, so a speed factor would have misplaced every cut. Layout: heading/caption ink at a constant y=318 in all eleven scenes (measured off the render), band fixed at 234px, content top aligned 22px under it. Caption rows chosen by scripts-cap-lines.mjs under a four-word-per-row floor, so no caption ends on an orphan. Type up a notch throughout. Method badges and the EDGE CASES pill use grad.brandLight with dark text instead of the deep ramp. Payoff carries the written headline again with 'your users.' wiped in left to right, and the logo centred on the frame in both axes at 260px. Publishable file is FINAL-keploy-regressions-47s.mp4."
+    },
+    {
+      "name": "final-voice-0 v13 (rewritten script recorded: blast merges, question beat added)",
+      "composition": "Final43",
+      "seconds": 44.1,
+      "frames": 1323,
+      "topic": "ai-regressions",
+      "timeline": "src/videos/ai-regressions/timelineFinal0.ts",
+      "reel": "src/videos/ai-regressions/ReelFinal0.tsx",
+      "scenes": "src/videos/ai-regressions/scenes/final0",
+      "output": "out/ai-regressions/_silent-masters/final0-v13-44s.mp4",
+      "script": "src/videos/ai-regressions/scripts/SCRIPT-FINAL0-V13.md",
+      "status": "alt",
+      "note": "Measured against audio/final-voice-0.mp3 (43.78s). First take to record the rewritten lines, which changes the reel's shape, not just its speed: the blast is one sentence again so it is one scene whose shockwave is placed on the measured word onsets (calm until 'three' at f77), and 'Something has to think of the missed cases to fix that.' is its own sentence so it gets a new beat showing the five users AI reached plus the ones it missed, faint and unconnected. The Keploy-graph and record beats are back on spoken captions with highlighting. Publishable file is FINAL-keploy-regressions-44s.mp4."
+    },
+    {
+      "name": "final-voice-1 v14 (same voice, slower read, twelve sentences)",
+      "composition": "Final51",
+      "seconds": 51.53,
+      "frames": 1546,
+      "topic": "ai-regressions",
+      "timeline": "src/videos/ai-regressions/timelineFinal1.ts",
+      "reel": "src/videos/ai-regressions/ReelFinal1.tsx",
+      "scenes": "src/videos/ai-regressions/scenes/final1",
+      "output": "out/ai-regressions/_silent-masters/final1-v14-51s.mp4",
+      "script": "src/videos/ai-regressions/scripts/SCRIPT-FINAL1-V14.md",
+      "status": "current",
+      "note": "Measured against audio/final-voice-1.mp3 (51.23s). Same voice as v13 read slower, and the pauses fall differently: TWELVE sentences, not eleven. 'Your app is going to break in production.' splits off into a 64f beat carrying the failure banner alone, and its tail is absorbed into the hook, which now runs 25 words over 7.47s in two phases with the switch on the measured onset of 'your' at f78. The blast is two beats again. Eight beats retimed to fill the extra room rather than stall. whisper shattered 'Keploy' into K/ep/l/oy on this take, handled by the merge list. Publishable file is FINAL-keploy-regressions-51s.mp4."
     }
   ],
   "archived": [
